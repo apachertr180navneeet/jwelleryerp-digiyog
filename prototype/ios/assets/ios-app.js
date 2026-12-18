@@ -72,7 +72,7 @@ window.ERP.IosPages = window.ERP.IosPages || {};
     window.ERP.Data = window.ERP.Store.load();
     const sess = window.ERP.Auth.getSession();
     if (!sess) {
-      window.location.href = '../login.php';
+      window.location.href = 'login.php';
       return;
     }
     document.getElementById('iosCompanySub').textContent = window.ERP.Data.company.name;

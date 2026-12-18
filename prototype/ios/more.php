@@ -33,7 +33,7 @@ window.ERP.IosPages.more = function (body, sess) {
   `;
   document.getElementById('iosBtnLogout')?.addEventListener('click', () => {
     localStorage.removeItem(window.ERP.Auth.AUTH_KEY);
-    window.location.href = '../login.php';
+    window.location.href = 'login.php';
   });
 };
 </script>
