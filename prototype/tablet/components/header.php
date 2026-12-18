@@ -25,6 +25,8 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
       background: #0F172A;
       color: var(--t-charcoal);
       height: 100vh;
@@ -43,8 +45,8 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     @media (min-width: 1080px) {
       .tablet-shell {
         max-width: 1024px;
-        max-height: 720px;
-        height: 90vh;
+        max-height: 740px;
+        height: 92vh;
         border-radius: 24px;
         border: 10px solid #1E293B;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
@@ -52,39 +54,39 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     }
     /* Tablet Icon-Rail Sidebar */
     .t-rail {
-      width: 78px;
+      width: 84px;
       background: var(--t-navy);
       color: #CBD5E1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 6px;
+      padding: 12px 7px;
       gap: 6px;
       flex-shrink: 0;
       overflow-y: auto;
       border-right: 1px solid rgba(212, 175, 55, 0.25);
     }
     .t-brand {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 44px; height: 44px; border-radius: 12px;
       background: var(--t-gold); color: var(--t-navy);
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; margin-bottom: 6px; flex-shrink: 0;
+      font-size: 21px; margin-bottom: 6px; flex-shrink: 0;
     }
     .t-rail-item {
       width: 100%;
-      padding: 8px 4px;
+      padding: 9px 4px;
       border-radius: 10px;
       text-decoration: none;
       color: #CBD5E1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
-      gap: 3px;
+      gap: 4px;
       transition: background-color 0.15s, color 0.15s;
     }
-    .t-rail-item i { font-size: 18px; }
+    .t-rail-item i { font-size: 20px; }
     .t-rail-item:hover { background: rgba(212, 175, 55, 0.16); color: #fff; }
     .t-rail-item.active { background: var(--t-gold); color: var(--t-navy); font-weight: 700; }
 
@@ -97,10 +99,10 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
       overflow: hidden;
     }
     .t-topbar {
-      height: 56px;
+      height: 60px;
       background: #FFFFFF;
       border-bottom: 1px solid var(--t-border);
-      padding: 0 16px;
+      padding: 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -112,27 +114,37 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: #7D600B;
       border-radius: 8px;
-      padding: 3px 10px;
-      font-size: 11.5px;
+      padding: 4px 11px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
     .t-content {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px;
+      padding: 16px 18px;
+    }
+    .t-content .small { font-size: 13px !important; }
+    .t-content .table { font-size: 13.5px; }
+    .t-content .table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; padding: 9px 10px; }
+    .t-content .table td { padding: 9px 10px; }
+    .t-content .form-control-sm,
+    .t-content .form-select-sm {
+      min-height: 38px;
+      font-size: 13.5px;
+      border-radius: 8px;
     }
     .t-card {
       background: #FFFFFF;
       border: 1px solid var(--t-border);
-      border-radius: 12px;
+      border-radius: 14px;
       box-shadow: 0 2px 8px rgba(20, 36, 58, 0.05);
     }
     .t-card-hdr {
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--t-border);
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -141,13 +153,13 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
       background: #FFFFFF;
       border: 1px solid var(--t-border);
       border-left: 4px solid var(--t-gold);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
     }
     .t-kpi.green { border-left-color: var(--t-green); }
     .t-kpi.navy { border-left-color: var(--t-navy); }
     .t-kpi.red { border-left-color: var(--t-red); }
-    .btn-gold { background: var(--t-gold); color: var(--t-navy); font-weight: 700; border: none; border-radius: 8px; }
+    .btn-gold { background: var(--t-gold); color: var(--t-navy); font-weight: 700; font-size: 13.5px; border: none; border-radius: 9px; min-height: 38px; }
     .btn-gold:hover { background: #BE9B2B; color: var(--t-navy); }
     .t-toast {
       position: fixed; bottom: 18px; right: 18px;

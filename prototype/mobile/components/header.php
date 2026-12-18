@@ -27,6 +27,8 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
       background: #0F172A;
       color: var(--m-charcoal);
       display: flex;
@@ -51,9 +53,10 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
     }
     .m-statusbar {
       background: var(--m-navy);
-      color: rgba(255,255,255,0.85);
-      font-size: 11px;
-      padding: 4px 16px 2px;
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 18px 3px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -62,7 +65,7 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
     .m-appbar {
       background: var(--m-navy);
       color: #fff;
-      padding: 10px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -72,7 +75,7 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
     .m-rates-strip {
       background: var(--m-navy-light);
       color: #fff;
-      padding: 6px 12px;
+      padding: 8px 14px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -83,42 +86,50 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
     }
     .m-rates-strip::-webkit-scrollbar { display: none; }
     .m-rate-chip {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       color: #FDE68A;
       border-radius: 20px;
-      padding: 2px 10px;
-      font-size: 11px;
+      padding: 4px 12px;
+      font-size: 12px;
       font-weight: 600;
     }
     .m-body {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 12px 80px;
+      padding: 14px 14px 86px;
       -webkit-overflow-scrolling: touch;
+    }
+    .m-body .small { font-size: 13px !important; }
+    .m-body .form-control-sm,
+    .m-body .form-select-sm {
+      min-height: 42px;
+      font-size: 14px;
+      border-radius: 10px;
+      padding: 8px 12px;
     }
     .m-card {
       background: #FFFFFF;
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-      box-shadow: 0 2px 8px rgba(20, 36, 58, 0.06);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(20, 36, 58, 0.06);
       border: 1px solid #E6E0D4;
     }
-    .m-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .m-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .m-kpi {
       background: #FFFFFF;
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 16px;
+      padding: 14px;
       border: 1px solid #E6E0D4;
-      border-left: 3.5px solid var(--m-gold);
-      box-shadow: 0 2px 6px rgba(20, 36, 58, 0.05);
+      border-left: 4px solid var(--m-gold);
+      box-shadow: 0 2px 8px rgba(20, 36, 58, 0.05);
     }
     .m-kpi.green { border-left-color: var(--m-green); }
     .m-kpi.red { border-left-color: var(--m-red); }
     .m-kpi.navy { border-left-color: var(--m-navy); }
-    .m-kpi-lbl { font-size: 10px; color: #64748B; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .m-kpi-val { font-size: 16px; font-weight: 700; color: var(--m-charcoal); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .m-kpi-lbl { font-size: 11px; color: #64748B; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .m-kpi-val { font-size: 18px; font-weight: 700; color: var(--m-charcoal); margin-top: 4px; font-variant-numeric: tabular-nums; }
     .m-action-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .m-action-btn {
       display: block;
@@ -126,38 +137,38 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
       background: #F8F5ED;
       border: 1px solid #E6E0D4;
       border-radius: 12px;
-      padding: 10px 4px;
+      padding: 12px 4px;
       text-align: center;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--m-charcoal);
       cursor: pointer;
     }
-    .m-action-btn i { display: block; font-size: 18px; color: var(--m-gold); margin-bottom: 3px; }
-    .m-seg { display: flex; background: #EAE4D7; border-radius: 10px; padding: 3px; margin-bottom: 10px; gap: 4px; }
+    .m-action-btn i { display: block; font-size: 20px; color: var(--m-gold); margin-bottom: 4px; }
+    .m-seg { display: flex; background: #EAE4D7; border-radius: 12px; padding: 4px; margin-bottom: 12px; gap: 4px; }
     .m-seg a {
-      flex: 1; text-align: center; text-decoration: none; border-radius: 8px;
-      padding: 6px 8px; font-size: 12px; font-weight: 600; color: var(--m-charcoal);
+      flex: 1; text-align: center; text-decoration: none; border-radius: 9px;
+      padding: 8px 10px; font-size: 13px; font-weight: 600; color: var(--m-charcoal);
     }
     .m-seg a.active { background: #FFFFFF; color: var(--m-navy); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
     .m-bottom-nav {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 64px;
+      position: absolute; bottom: 0; left: 0; right: 0; height: 68px;
       background: var(--m-navy); border-top: 1px solid rgba(212, 175, 55, 0.3);
-      display: flex; justify-content: space-around; align-items: center; padding: 4px 6px; z-index: 20;
+      display: flex; justify-content: space-around; align-items: center; padding: 6px; z-index: 20;
     }
     .m-nav-btn {
       text-decoration: none; color: #CBD5E1; display: flex; flex-direction: column;
-      align-items: center; font-size: 10.5px; font-weight: 600; gap: 2px; flex: 1;
+      align-items: center; font-size: 11.5px; font-weight: 600; gap: 3px; flex: 1;
     }
-    .m-nav-pill { width: 46px; height: 26px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .m-nav-pill { width: 52px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
     .m-nav-btn.active { color: #FFFFFF; }
     .m-nav-btn.active .m-nav-pill { background: var(--m-gold); color: var(--m-navy); }
     .m-fab {
-      position: absolute; right: 14px; bottom: 76px; width: 52px; height: 52px; border-radius: 16px;
-      background: var(--m-gold); color: var(--m-navy); text-decoration: none; font-size: 22px;
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(20, 36, 58, 0.35); z-index: 21;
+      position: absolute; right: 16px; bottom: 82px; width: 56px; height: 56px; border-radius: 16px;
+      background: var(--m-gold); color: var(--m-navy); text-decoration: none; font-size: 24px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(20, 36, 58, 0.35); z-index: 21;
     }
-    .btn-gold { background: var(--m-gold); color: var(--m-navy); font-weight: 700; border: none; border-radius: 10px; }
+    .btn-gold { background: var(--m-gold); color: var(--m-navy); font-weight: 700; font-size: 14px; border: none; border-radius: 10px; min-height: 42px; }
     .m-toast {
       position: absolute; bottom: 76px; left: 16px; right: 16px; background: #14243A; color: #fff;
       padding: 10px 14px; border-radius: 10px; font-size: 12.5px; z-index: 40; border-left: 4px solid var(--m-gold); display: none;
