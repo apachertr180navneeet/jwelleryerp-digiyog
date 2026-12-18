@@ -25,7 +25,17 @@ window.ERP.TabletPages = window.ERP.TabletPages || {};
     `;
   }
 
+  function applyOsMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('os')) localStorage.setItem('swarna_ui_os', params.get('os'));
+    const isIos = (localStorage.getItem('swarna_ui_os') || 'android') === 'ios';
+    document.body.classList.toggle('ios-mode', isIos);
+    const btn = document.getElementById('tBtnOsToggle');
+    if (btn) btn.innerHTML = isIos ? '<i class="bi bi-android2 me-1"></i>Android' : '<i class="bi bi-apple me-1"></i>iOS';
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    applyOsMode();
     window.ERP.Data = window.ERP.Store.load();
     const sess = window.ERP.Auth.getSession();
     if (!sess) {
@@ -35,6 +45,13 @@ window.ERP.TabletPages = window.ERP.TabletPages || {};
     document.getElementById('tCompanyName').textContent = window.ERP.Data.company.name;
     document.getElementById('tUserBadge').textContent = `${sess.name} (${sess.role})`;
     renderRates();
+
+    document.getElementById('tBtnOsToggle')?.addEventListener('click', () => {
+      const cur = localStorage.getItem('swarna_ui_os') || 'ios';
+      localStorage.setItem('swarna_ui_os', cur === 'ios' ? 'android' : 'ios');
+      applyOsMode();
+      toast(`Switched to ${cur === 'ios' ? 'Android Tablet' : 'Apple iPadOS'} UI`);
+    });
 
     document.getElementById('tLogoutBtn')?.addEventListener('click', () => {
       localStorage.removeItem(window.ERP.Auth.AUTH_KEY);

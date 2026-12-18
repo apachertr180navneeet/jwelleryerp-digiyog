@@ -104,8 +104,9 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
                 <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/rates.php"><i class="bi bi-currency-rupee"></i>Metal Rate Settings</a></li>
                 <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/users.php"><i class="bi bi-shield-lock"></i>Users &amp; Permissions</a></li>
                 <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/backup.php"><i class="bi bi-database"></i>Backup &amp; Restore</a></li>
-                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>mobile/index.php"><i class="bi bi-phone"></i>Mobile App Prototype</a></li>
+                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>mobile/index.php"><i class="bi bi-phone"></i>Android Mobile App</a></li>
                 <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>tablet/index.php"><i class="bi bi-tablet"></i>Tablet ERP Prototype</a></li>
+                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>ios/index.php"><i class="bi bi-apple"></i>iOS App (iPhone / iPad)</a></li>
                 <li><hr class="dropdown-divider my-1" /></li>
                 <li><a class="dropdown-item erp-dd-item fw-semibold" href="#" id="btnSwitchUser"><i class="bi bi-arrow-left-right"></i>Switch User / Logout</a></li>
                 <li><a class="dropdown-item erp-dd-item danger" href="#" id="btnResetDemoData"><i class="bi bi-arrow-counterclockwise"></i>Reset Demo Data</a></li>

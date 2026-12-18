@@ -10,7 +10,7 @@ $basePath = './';
   <title>Login — SwarnaERP Jewellery ERP</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link href="assets/css/style.css?v=3" rel="stylesheet" />
+  <link href="assets/css/style.css?v=4" rel="stylesheet" />
   <style>
     body {
       min-height: 100vh;
@@ -22,9 +22,9 @@ $basePath = './';
     }
     .login-card {
       width: 100%;
-      max-width: 880px;
+      max-width: 920px;
       background: #FFFFFF;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
@@ -50,6 +50,40 @@ $basePath = './';
       border-color: #D4AF37;
       background: #FBF4DC;
     }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 575.98px) {
+      .platform-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .plat-btn {
+      border: 1px solid #E6E0D4;
+      background: #F8F5ED;
+      border-radius: 9px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #263447;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .plat-btn i {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 2px;
+      color: #14243A;
+    }
+    .plat-btn.active {
+      background: #14243A;
+      border-color: #D4AF37;
+      color: #FFFFFF;
+    }
+    .plat-btn.active i {
+      color: #D4AF37;
+    }
   </style>
 </head>
 <body>
@@ -66,7 +100,7 @@ $basePath = './';
             </div>
           </div>
           <p class="small text-light opacity-75 mb-4">
-            Role-based multi-user access for Showrooms, Billing Counters, Managers, and Karigar Workshops.
+            Unified multi-user login for Web Desktop, Android Mobile/Tablet, and Apple iPhone/iPad apps.
           </p>
         </div>
 
@@ -74,16 +108,26 @@ $basePath = './';
           <div class="text-uppercase fw-semibold mb-2" style="font-size:10.5px; color:#D4AF37; letter-spacing:0.6px;">
             1-Click Demo Role Login (Password: 123)
           </div>
-          <div class="d-flex flex-column gap-2" id="quickRoleList">
-            <!-- Populated by JS -->
-          </div>
+          <div class="d-flex flex-column gap-2" id="quickRoleList"></div>
         </div>
       </div>
 
-      <!-- Right Standard Login Form -->
+      <!-- Right Standard Login Form + Platform Selector -->
       <div class="col-md-7 p-4 p-md-5 d-flex flex-column justify-content-center">
         <h4 class="fw-bold mb-1" style="color:#14243A;">Sign In to SwarnaERP</h4>
-        <p class="text-muted small mb-4">Enter your staff credentials or select a demo role on the left.</p>
+        <p class="text-muted small mb-3">Choose your target platform &amp; enter credentials (or click a demo role).</p>
+
+        <!-- Platform Selector -->
+        <div class="mb-3">
+          <label class="form-label">Launch Platform</label>
+          <div class="platform-grid" id="platformSelector">
+            <button type="button" class="plat-btn active" data-plat="web"><i class="bi bi-laptop"></i>Web ERP</button>
+            <button type="button" class="plat-btn" data-plat="android-mobile"><i class="bi bi-android2"></i>Android Mob</button>
+            <button type="button" class="plat-btn" data-plat="android-tablet"><i class="bi bi-tablet"></i>Android Tab</button>
+            <button type="button" class="plat-btn" data-plat="ios-iphone"><i class="bi bi-apple"></i>iPhone iOS</button>
+            <button type="button" class="plat-btn" data-plat="ios-ipad"><i class="bi bi-tablet-landscape"></i>iPad iPadOS</button>
+          </div>
+        </div>
 
         <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
 
@@ -105,7 +149,7 @@ $basePath = './';
           </div>
 
           <button type="submit" class="btn btn-erp-primary w-100 py-2 mt-2">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In &amp; Launch
           </button>
         </form>
 
@@ -126,6 +170,37 @@ $basePath = './';
       const users = (d.settings && d.settings.users) || [];
       const list = document.getElementById('quickRoleList');
 
+      let selectedPlatform = localStorage.getItem('swarna_last_platform') || 'web';
+      const platBtns = document.querySelectorAll('#platformSelector .plat-btn');
+      const syncPlatUI = () => {
+        platBtns.forEach(b => b.classList.toggle('active', b.dataset.plat === selectedPlatform));
+      };
+      platBtns.forEach(b => b.addEventListener('click', () => {
+        selectedPlatform = b.dataset.plat;
+        localStorage.setItem('swarna_last_platform', selectedPlatform);
+        syncPlatUI();
+      }));
+      syncPlatUI();
+
+      function redirectToPlatform() {
+        localStorage.setItem('swarna_last_platform', selectedPlatform);
+        if (selectedPlatform === 'android-mobile') {
+          localStorage.setItem('swarna_ui_os', 'android');
+          window.location.href = 'mobile/index.php?os=android';
+        } else if (selectedPlatform === 'android-tablet') {
+          localStorage.setItem('swarna_ui_os', 'android');
+          window.location.href = 'tablet/index.php?os=android';
+        } else if (selectedPlatform === 'ios-iphone') {
+          localStorage.setItem('swarna_ios_device', 'iphone');
+          window.location.href = 'ios/index.php';
+        } else if (selectedPlatform === 'ios-ipad') {
+          localStorage.setItem('swarna_ios_device', 'ipad');
+          window.location.href = 'ios/index.php';
+        } else {
+          window.location.href = 'index.php';
+        }
+      }
+
       list.innerHTML = users.filter(u => u.active).map(u => `
         <button type="button" class="role-quick-btn text-dark" data-uid="${u.id}">
           <div class="d-flex justify-content-between align-items-center">
@@ -139,9 +214,7 @@ $basePath = './';
       list.querySelectorAll('[data-uid]').forEach(btn => {
         btn.addEventListener('click', () => {
           const res = window.ERP.Auth.quickLogin(btn.dataset.uid);
-          if (res.ok) {
-            window.location.href = 'index.php';
-          }
+          if (res.ok) redirectToPlatform();
         });
       });
 
@@ -152,7 +225,7 @@ $basePath = './';
         const res = window.ERP.Auth.login(email, pass);
         const err = document.getElementById('loginError');
         if (res.ok) {
-          window.location.href = 'index.php';
+          redirectToPlatform();
         } else {
           err.textContent = res.message;
           err.classList.remove('d-none');

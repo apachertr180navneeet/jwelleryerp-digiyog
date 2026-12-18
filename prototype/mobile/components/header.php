@@ -13,6 +13,7 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
   <title><?php echo htmlspecialchars($mPageTitle); ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../assets/css/ios-app.css?v=1" rel="stylesheet" />
   <style>
     :root {
       --m-navy: #14243A;
@@ -181,8 +182,9 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
 </head>
 <body>
   <div class="android-shell">
+    <div class="ios-dynamic-island"></div>
     <div class="m-statusbar">
-      <span>18:05</span>
+      <span>9:41</span>
       <span><i class="bi bi-wifi me-1"></i><i class="bi bi-reception-4 me-1"></i><i class="bi bi-battery-full"></i></span>
     </div>
     <header class="m-appbar">
@@ -193,7 +195,8 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
           <div class="text-truncate" id="mCompanySub" style="font-size:10.5px;color:#E5C86B;">Shree Ganesh Jewellers</div>
         </div>
       </div>
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" id="mBtnOsToggle" class="btn btn-sm py-1 px-2 text-white" style="background:rgba(255,255,255,0.14);font-size:11px;" title="Switch iOS / Android UI"><i class="bi bi-apple"></i></button>
         <button type="button" id="mBtnRates" class="btn btn-sm py-1 px-2 text-warning" style="background:rgba(212,175,55,0.16);font-size:11px;border:1px solid rgba(212,175,55,0.4);"><i class="bi bi-coin"></i> Rates</button>
         <a href="../index.php" class="btn btn-sm py-1 px-2 text-white" style="background:rgba(255,255,255,0.12);font-size:11px;" title="Desktop ERP"><i class="bi bi-laptop"></i></a>
       </div>

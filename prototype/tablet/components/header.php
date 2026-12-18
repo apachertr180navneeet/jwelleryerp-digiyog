@@ -11,6 +11,7 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
   <title><?php echo htmlspecialchars($tPageTitle); ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../assets/css/ios-app.css?v=1" rel="stylesheet" />
   <style>
     :root {
       --t-navy: #14243A;
@@ -228,6 +229,7 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
       </div>
       <div class="d-flex align-items-center gap-2 flex-shrink-0">
         <span class="badge d-none d-sm-inline-block" id="tUserBadge" style="background:rgba(212,175,55,0.18);color:#FDE68A;border:1px solid rgba(212,175,55,0.4);font-size:11.5px;">Admin</span>
+        <button type="button" id="tBtnOsToggle" class="btn btn-sm text-white text-nowrap" style="background:rgba(255,255,255,0.14);font-size:12px;" title="Switch iPadOS / Android UI"><i class="bi bi-apple me-1"></i>iOS</button>
         <a href="../index.php" class="btn btn-sm text-white text-nowrap" style="background:rgba(255,255,255,0.12);font-size:12px;"><i class="bi bi-laptop me-1"></i>Desktop</a>
         <a href="../mobile/index.php" class="btn btn-sm text-white text-nowrap" style="background:rgba(255,255,255,0.12);font-size:12px;"><i class="bi bi-phone me-1"></i>Mobile</a>
         <button type="button" id="tLogoutBtn" class="btn btn-sm text-white" style="background:rgba(184,50,58,0.65);font-size:12px;" title="Switch User"><i class="bi bi-box-arrow-right"></i></button>

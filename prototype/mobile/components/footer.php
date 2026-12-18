@@ -19,6 +19,7 @@ if (!isset($mShowFab)) $mShowFab = true;
       <a href="karigar.php" class="m-nav-btn <?php echo $mActiveTab === 'karigar' ? 'active' : ''; ?>"><span class="m-nav-pill"><i class="bi bi-hammer"></i></span><span>Karigar</span></a>
       <a href="more.php" class="m-nav-btn <?php echo $mActiveTab === 'more' ? 'active' : ''; ?>"><span class="m-nav-pill"><i class="bi bi-grid-fill"></i></span><span>More</span></a>
     </nav>
+    <div class="ios-home-indicator"></div>
   </div>
 
   <script src="../assets/js/data.js"></script>

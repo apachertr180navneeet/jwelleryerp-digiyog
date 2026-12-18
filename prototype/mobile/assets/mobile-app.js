@@ -59,7 +59,17 @@ window.ERP = window.ERP || {};
     });
   }
 
+  function applyOsMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('os')) localStorage.setItem('swarna_ui_os', params.get('os'));
+    const isIos = (localStorage.getItem('swarna_ui_os') || 'android') === 'ios';
+    document.body.classList.toggle('ios-mode', isIos);
+    const btn = document.getElementById('mBtnOsToggle');
+    if (btn) btn.innerHTML = isIos ? '<i class="bi bi-android2"></i>' : '<i class="bi bi-apple"></i>';
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    applyOsMode();
     window.ERP.Data = window.ERP.Store.load();
     const sess = window.ERP.Auth.getSession();
     if (!sess) {
@@ -68,6 +78,13 @@ window.ERP = window.ERP || {};
     }
     document.getElementById('mCompanySub').textContent = window.ERP.Data.company.name;
     renderRates();
+
+    document.getElementById('mBtnOsToggle')?.addEventListener('click', () => {
+      const cur = localStorage.getItem('swarna_ui_os') || 'ios';
+      localStorage.setItem('swarna_ui_os', cur === 'ios' ? 'android' : 'ios');
+      applyOsMode();
+      showToast(`Switched to ${cur === 'ios' ? 'Android Material' : 'Apple iOS'} UI`);
+    });
 
     document.getElementById('mSheetBackdrop')?.addEventListener('click', e => {
       if (e.target.id === 'mSheetBackdrop') closeSheet();

@@ -19,6 +19,7 @@ if (!isset($tActiveTab)) $tActiveTab = 'home';
       <a href="receipts.php" class="t-nav-btn <?php echo $tActiveTab === 'receipts' ? 'active' : ''; ?>"><span class="t-nav-pill"><i class="bi bi-cash-coin"></i></span><span>Receipts</span></a>
       <a href="reports.php" class="t-nav-btn <?php echo $tActiveTab === 'reports' ? 'active' : ''; ?>"><span class="t-nav-pill"><i class="bi bi-bar-chart"></i></span><span>Reports</span></a>
     </nav>
+    <div class="ios-home-indicator"></div>
   </div><!-- /.tablet-shell -->
 
   <!-- Tablet Modal -->
