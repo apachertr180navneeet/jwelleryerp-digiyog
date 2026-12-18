@@ -25,15 +25,30 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--t-ivory);
+      background: #0F172A;
       color: var(--t-charcoal);
       height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
     }
     .tablet-shell {
       display: flex;
       height: 100vh;
       width: 100%;
+      background: var(--t-ivory);
+      overflow: hidden;
+    }
+    @media (min-width: 1080px) {
+      .tablet-shell {
+        max-width: 1024px;
+        max-height: 720px;
+        height: 90vh;
+        border-radius: 24px;
+        border: 10px solid #1E293B;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      }
     }
     /* Tablet Icon-Rail Sidebar */
     .t-rail {
