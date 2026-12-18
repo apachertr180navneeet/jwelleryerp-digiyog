@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Jewellery ERP - Production Responsive Stylesheet (Mobile, Tablet & Desktop)
+   Jewellery ERP - Production Responsive & Native Android App-Style Mobile UI
    ========================================================================== */
 
 @media (max-width: 1199.98px) {
@@ -12,7 +12,7 @@
   .erp-sidebar {
     transform: translateX(-100%);
     width: var(--erp-sidebar-width);
-    box-shadow: 4px 0 24px rgba(20, 36, 58, 0.25);
+    box-shadow: 4px 0 24px rgba(20, 36, 58, 0.28);
   }
   .erp-sidebar.mobile-open {
     transform: translateX(0);
@@ -24,7 +24,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(20, 36, 58, 0.5);
+    background: rgba(20, 36, 58, 0.55);
     backdrop-filter: blur(2px);
     z-index: 1035;
   }
@@ -33,22 +33,82 @@
   }
 }
 
+/* Native Android Material-Style Mobile Experience (<= 767.98px) */
 @media (max-width: 767.98px) {
-  .erp-content {
-    padding: 12px 10px 72px;
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
   }
+
+  /* Android Top App Bar */
   .erp-topbar {
-    padding: 0 10px;
-    gap: 6px;
+    background-color: var(--erp-primary);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    color: #FFFFFF;
+    padding: 0 12px;
+    height: 56px;
+    box-shadow: 0 2px 8px rgba(20, 36, 58, 0.2);
   }
-  .topbar-company {
-    max-width: 155px;
+  .erp-topbar #sidebarToggleBtn,
+  .erp-topbar .btn-light,
+  .erp-topbar .btn-outline-secondary {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    color: #FFFFFF !important;
+  }
+  .erp-topbar .topbar-company {
+    color: #FFFFFF;
+    max-width: 165px;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+  }
+
+  .erp-content {
+    padding: 12px 12px 84px;
+  }
+
+  /* Material-style Cards & KPI Tiles */
+  .erp-card,
+  .kpi-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(20, 36, 58, 0.06);
+    border-color: rgba(20, 36, 58, 0.08);
+  }
+  .erp-card-header {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 11px 14px;
+  }
+  .kpi-card {
+    padding: 11px 12px;
+  }
+  .kpi-value {
+    font-size: 15.5px;
+  }
+
+  /* Touch-friendly Buttons & Inputs */
+  .btn-sm {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+  }
+  .btn-sm.py-0 {
+    min-height: 28px;
+  }
+  .form-control-sm,
+  .form-select-sm {
+    min-height: 38px;
+    border-radius: 8px;
     font-size: 13px;
   }
+
   .page-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+    margin-bottom: 12px;
   }
   .page-header > div:last-child {
     width: 100%;
@@ -57,9 +117,10 @@
     gap: 6px;
   }
   .page-title {
-    font-size: 15.5px;
+    font-size: 16px;
   }
-  /* Prevent fixed-width inline inputs/selects from overflowing 375px screens */
+
+  /* Prevent fixed-width inputs/selects from overflowing mobile */
   .erp-card-header input.form-control-sm,
   .erp-card-header select.form-select-sm,
   .erp-card-header .input-group,
@@ -67,40 +128,60 @@
     width: 100% !important;
     max-width: 100% !important;
   }
+
   .table-responsive {
     -webkit-overflow-scrolling: touch;
   }
   .erp-table thead th,
   .erp-table tbody td {
-    padding: 6px 8px;
+    padding: 8px 9px;
     font-size: 12px;
-  }
-  .kpi-card {
-    padding: 10px;
-  }
-  .kpi-value {
-    font-size: 15.5px;
   }
   .print-sheet-a4 {
     padding: 12px;
     font-size: 11px;
     overflow-x: auto;
   }
-  /* Mobile Bottom Quick-Nav Bar */
+
+  /* Android Material Floating Action Button (FAB) */
+  .erp-mobile-fab {
+    display: flex !important;
+    position: fixed;
+    right: 16px;
+    bottom: 76px;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--erp-gold);
+    color: var(--erp-primary);
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(20, 36, 58, 0.32);
+    z-index: 1031;
+    text-decoration: none;
+    transition: transform 0.12s ease;
+  }
+  .erp-mobile-fab:active {
+    transform: scale(0.92);
+  }
+
+  /* Android Material 3 Bottom Navigation Bar */
   .erp-mobile-bottom-nav {
     display: flex !important;
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 56px;
+    height: 62px;
     background: var(--erp-primary);
-    border-top: 1px solid rgba(212, 175, 55, 0.35);
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
     z-index: 1030;
     justify-content: space-around;
     align-items: center;
-    padding: 0 4px;
-    box-shadow: 0 -2px 10px rgba(20, 36, 58, 0.18);
+    padding: 4px 4px env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 12px rgba(20, 36, 58, 0.22);
   }
   .erp-mobile-bottom-nav a,
   .erp-mobile-bottom-nav button {
@@ -112,22 +193,42 @@
     text-decoration: none;
     background: transparent;
     border: none;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
     gap: 2px;
-    padding: 4px 8px;
-    border-radius: 6px;
+    padding: 2px 6px;
+    flex: 1;
+    transition: transform 0.1s ease;
+  }
+  .erp-mobile-bottom-nav a:active,
+  .erp-mobile-bottom-nav button:active {
+    transform: scale(0.94);
+  }
+  .erp-mobile-bottom-nav .nav-pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 26px;
+    border-radius: 13px;
+    transition: background-color 0.15s ease;
   }
   .erp-mobile-bottom-nav a i,
   .erp-mobile-bottom-nav button i {
     font-size: 16px;
-    color: var(--erp-gold);
+    color: #CBD5E1;
   }
   .erp-mobile-bottom-nav a.active {
     color: #FFFFFF;
-    background: rgba(212, 175, 55, 0.18);
   }
+  .erp-mobile-bottom-nav a.active .nav-pill-icon {
+    background: var(--erp-gold);
+  }
+  .erp-mobile-bottom-nav a.active i {
+    color: var(--erp-primary);
+  }
+
   .toast-container {
-    bottom: 62px !important;
+    bottom: 72px !important;
   }
 }

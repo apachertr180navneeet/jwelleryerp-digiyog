@@ -7,7 +7,10 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14243A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title><?php echo htmlspecialchars($pageTitle); ?></title>
 
   <!-- Bootstrap 5.3 & Bootstrap Icons -->

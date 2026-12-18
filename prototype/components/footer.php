@@ -4,22 +4,29 @@ if (!isset($basePath)) $basePath = './';
     </div><!-- /.erp-main -->
   </div><!-- /.erp-wrapper -->
 
+  <!-- Mobile Floating Action Button (Quick New Bill) -->
+  <?php if ($activeRoute !== 'sales/new'): ?>
+  <a href="<?php echo $basePath; ?>pages/sales/new.php" class="erp-mobile-fab d-none" title="New Sales Bill" aria-label="New Sales Bill">
+    <i class="bi bi-plus-lg"></i>
+  </a>
+  <?php endif; ?>
+
   <!-- Mobile Bottom Quick Navigation (visible on <= 767px) -->
   <nav class="erp-mobile-bottom-nav d-none" aria-label="Mobile Quick Navigation">
     <a href="<?php echo $basePath; ?>pages/dashboard.php" class="<?php echo ($activeRoute === 'dashboard') ? 'active' : ''; ?>">
-      <i class="bi bi-speedometer2"></i><span>Home</span>
+      <span class="nav-pill-icon"><i class="bi bi-speedometer2"></i></span><span>Home</span>
     </a>
-    <a href="<?php echo $basePath; ?>pages/sales/new.php" class="<?php echo (strpos($activeRoute, 'sales/') === 0) ? 'active' : ''; ?>">
-      <i class="bi bi-receipt"></i><span>Billing</span>
+    <a href="<?php echo $basePath; ?>pages/sales/list.php" class="<?php echo (strpos($activeRoute, 'sales/') === 0) ? 'active' : ''; ?>">
+      <span class="nav-pill-icon"><i class="bi bi-receipt"></i></span><span>Sales</span>
     </a>
     <a href="<?php echo $basePath; ?>pages/tagging/list.php" class="<?php echo (strpos($activeRoute, 'tagging/') === 0) ? 'active' : ''; ?>">
-      <i class="bi bi-upc-scan"></i><span>Tags</span>
+      <span class="nav-pill-icon"><i class="bi bi-upc-scan"></i></span><span>Tags</span>
     </a>
     <a href="<?php echo $basePath; ?>pages/karigar/list.php" class="<?php echo (strpos($activeRoute, 'karigar/') === 0) ? 'active' : ''; ?>">
-      <i class="bi bi-hammer"></i><span>Karigar</span>
+      <span class="nav-pill-icon"><i class="bi bi-hammer"></i></span><span>Karigar</span>
     </a>
     <button type="button" id="mobileMenuTrigger">
-      <i class="bi bi-grid"></i><span>Menu</span>
+      <span class="nav-pill-icon"><i class="bi bi-grid"></i></span><span>Menu</span>
     </button>
   </nav>
 
