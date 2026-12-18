@@ -118,6 +118,22 @@ window.ERP.Modules = window.ERP.Modules || {};
     const container = document.getElementById('appContent');
     if (!container) return;
 
+    if (window.ERP.Auth && !window.ERP.Auth.hasAccess(mod)) {
+      const sess = window.ERP.Auth.getSession();
+      container.innerHTML = `
+        <div class="erp-card p-4 text-center my-4">
+          <i class="bi bi-shield-lock text-danger fs-1"></i>
+          <h5 class="mt-2 fw-bold">Access Restricted (Role: ${sess?.role || 'Guest'})</h5>
+          <p class="text-muted small mb-3">Your role does not have permission to access the <code>${mod}</code> module.</p>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-sm btn-erp-primary" onclick="ERP.Nav.navigate('dashboard')">Back to Dashboard</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="ERP.Auth.logout()">Switch User</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     const moduleObj = window.ERP.Modules[mod];
     if (moduleObj && typeof moduleObj.render === 'function') {
       try {
@@ -212,6 +228,12 @@ window.ERP.Modules = window.ERP.Modules || {};
     // Shortcuts Modal
     document.getElementById('btnShortcutsModal')?.addEventListener('click', () => {
       bootstrap.Modal.getOrCreateInstance(document.getElementById('shortcutsModal')).show();
+    });
+
+    // Switch User / Logout
+    document.getElementById('btnSwitchUser')?.addEventListener('click', e => {
+      e.preventDefault();
+      window.ERP.Auth?.logout();
     });
 
     // Reset Demo Data
@@ -351,6 +373,11 @@ window.ERP.Modules = window.ERP.Modules || {};
 
   document.addEventListener('DOMContentLoaded', () => {
     window.ERP.Data = window.ERP.Store.load();
+    const sess = window.ERP.Auth ? window.ERP.Auth.requireAuth() : null;
+    if (window.ERP.Auth && !sess) return;
+    if (window.ERP.Auth && sess) {
+      window.ERP.Auth.applySidebarAndTopbarPermissions(sess);
+    }
     updateTopbarMeta();
     initGlobalEvents();
     const phpRoute = document.getElementById('appContent')?.getAttribute('data-php-route');

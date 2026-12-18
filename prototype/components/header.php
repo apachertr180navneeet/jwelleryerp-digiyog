@@ -18,8 +18,8 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
   <!-- Custom ERP Styles -->
-  <link href="<?php echo $basePath; ?>assets/css/style.css?v=3" rel="stylesheet" />
-  <link href="<?php echo $basePath; ?>assets/css/responsive.css?v=3" rel="stylesheet" />
+  <link href="<?php echo $basePath; ?>assets/css/style.css?v=4" rel="stylesheet" />
+  <link href="<?php echo $basePath; ?>assets/css/responsive.css?v=4" rel="stylesheet" />
   <script>
     window.ERP_BASE_PATH = <?php echo json_encode($basePath); ?>;
     window.ERP_PHP_MODE = true;
@@ -72,10 +72,10 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
               <i class="bi bi-bell"></i>
               <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notifCountBadge" style="font-size: 9px;">3</span>
             </button>
-            <div class="dropdown-menu dropdown-menu-end shadow-sm p-0" style="width: 300px;">
-              <div class="px-3 py-2 border-bottom bg-light d-flex justify-content-between align-items-center">
-                <span class="fw-semibold small">Notifications</span>
-                <span class="badge bg-primary rounded-pill" style="font-size: 10px;">Live</span>
+            <div class="dropdown-menu dropdown-menu-end erp-dropdown-menu p-0" style="width: 310px;">
+              <div class="erp-dropdown-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold small"><i class="bi bi-bell-fill text-warning me-2"></i>Notifications</span>
+                <span class="badge" style="background: rgba(212,175,55,0.2); color: #FDE68A; font-size: 10px;">Live</span>
               </div>
               <div id="topbarNotificationsList" class="list-group list-group-flush small"></div>
             </div>
@@ -83,24 +83,31 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
 
           <!-- User Profile Dropdown -->
           <div class="dropdown">
-            <button class="btn btn-sm btn-light border d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="bi bi-person-circle text-primary fs-6"></i>
+            <button class="btn btn-sm erp-user-btn d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="erp-user-avatar"><i class="bi bi-person-fill"></i></span>
               <span class="d-none d-sm-inline fw-semibold" id="topbarUserName" style="font-size: 12px;">Rajesh Verma</span>
               <span class="badge badge-soft-warning d-none d-lg-inline" id="topbarUserRole" style="font-size: 10px;">Admin</span>
-              <i class="bi bi-chevron-down" style="font-size: 10px;"></i>
+              <i class="bi bi-chevron-down opacity-75" style="font-size: 10px;"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm small">
-              <li class="px-3 py-2 border-bottom">
-                <div class="fw-bold" id="ddUserName">Rajesh Verma</div>
-                <div class="text-muted" id="ddUserMeta" style="font-size: 11px;">Admin • All Branches</div>
+            <ul class="dropdown-menu dropdown-menu-end erp-dropdown-menu p-0" style="min-width: 260px;">
+              <li class="erp-dropdown-header">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="erp-user-avatar lg"><i class="bi bi-person-fill"></i></span>
+                  <div class="min-width-0">
+                    <div class="fw-bold text-white text-truncate" id="ddUserName">Rajesh Verma</div>
+                    <div class="text-truncate" id="ddUserMeta" style="font-size: 11px; color: #E5C86B;">Admin • All Branches</div>
+                  </div>
+                </div>
               </li>
-              <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/company.php"><i class="bi bi-building me-2"></i>Company Profile</a></li>
-              <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/rates.php"><i class="bi bi-currency-rupee me-2"></i>Metal Rate Settings</a></li>
-              <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/users.php"><i class="bi bi-shield-lock me-2"></i>Users &amp; Permissions</a></li>
-              <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/backup.php"><i class="bi bi-database me-2"></i>Backup &amp; Reset Demo Data</a></li>
-              <li><hr class="dropdown-divider" /></li>
-              <li><a class="dropdown-item text-primary fw-semibold" href="#" id="btnSwitchUser"><i class="bi bi-arrow-left-right me-2"></i>Switch User / Logout</a></li>
-              <li><a class="dropdown-item text-danger" href="#" id="btnResetDemoData"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset Demo Data</a></li>
+              <div class="p-2">
+                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/company.php"><i class="bi bi-building"></i>Company Profile</a></li>
+                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/rates.php"><i class="bi bi-currency-rupee"></i>Metal Rate Settings</a></li>
+                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/users.php"><i class="bi bi-shield-lock"></i>Users &amp; Permissions</a></li>
+                <li><a class="dropdown-item erp-dd-item" href="<?php echo $basePath; ?>pages/settings/backup.php"><i class="bi bi-database"></i>Backup &amp; Restore</a></li>
+                <li><hr class="dropdown-divider my-1" /></li>
+                <li><a class="dropdown-item erp-dd-item fw-semibold" href="#" id="btnSwitchUser"><i class="bi bi-arrow-left-right"></i>Switch User / Logout</a></li>
+                <li><a class="dropdown-item erp-dd-item danger" href="#" id="btnResetDemoData"><i class="bi bi-arrow-counterclockwise"></i>Reset Demo Data</a></li>
+              </div>
             </ul>
           </div>
         </div>

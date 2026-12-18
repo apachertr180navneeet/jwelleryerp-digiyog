@@ -128,35 +128,155 @@ window.ERP.Modules = window.ERP.Modules || {};
 
   function renderUsersRoles(container) {
     const d = window.ERP.Data;
+    const allMods = window.ERP.Auth ? window.ERP.Auth.ALL_MODULES : [];
+
     container.innerHTML = `
       <div class="page-header">
-        <div><h1 class="page-title"><i class="bi bi-shield-lock text-primary"></i> User Management &amp; Roles</h1></div>
+        <div>
+          <h1 class="page-title"><i class="bi bi-shield-lock text-primary"></i> User Management, Roles &amp; Permissions</h1>
+          <p class="page-subtitle">Manage multi-user login accounts and module-level role permissions</p>
+        </div>
+        <button class="btn btn-sm btn-outline-primary" onclick="ERP.Auth.logout()"><i class="bi bi-arrow-left-right me-1"></i>Switch User</button>
       </div>
-      <div class="row g-3">
+
+      <div class="row g-3 mb-3">
+        <div class="col-lg-5">
+          <form class="erp-card" id="addUserForm">
+            <div class="erp-card-header"><h6 class="erp-card-title"><i class="bi bi-person-plus text-warning me-1"></i> Add Staff User</h6></div>
+            <div class="erp-card-body row g-2">
+              <div class="col-md-6"><label class="form-label">Full Name</label><input type="text" class="form-control form-control-sm" id="nuName" required /></div>
+              <div class="col-md-6"><label class="form-label">Email (Login ID)</label><input type="email" class="form-control form-control-sm" id="nuEmail" required /></div>
+              <div class="col-md-4"><label class="form-label">Password</label><input type="text" class="form-control form-control-sm" id="nuPass" value="123" required /></div>
+              <div class="col-md-4">
+                <label class="form-label">Role</label>
+                <select class="form-select form-select-sm" id="nuRole">
+                  ${d.settings.roles.map(r => `<option value="${r.role}">${r.role}</option>`).join('')}
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Branch</label>
+                <select class="form-select form-select-sm" id="nuBranch">
+                  <option value="All Branches">All Branches</option>
+                  ${d.company.branches.map(b => `<option value="${b.name}">${b.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="erp-card-header border-top border-bottom-0 justify-content-end">
+              <button type="submit" class="btn btn-sm btn-erp-primary"><i class="bi bi-plus-lg me-1"></i>Create User</button>
+            </div>
+          </form>
+        </div>
+
         <div class="col-lg-7">
-          <div class="erp-card">
-            <div class="erp-card-header"><h6 class="erp-card-title">System Users</h6></div>
-            <table class="table table-sm erp-table">
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Branch</th><th>Status</th></tr></thead>
-              <tbody>
-                ${d.settings.users.map(u => `<tr><td class="fw-semibold">${u.name}</td><td>${u.email}</td><td><span class="badge badge-soft-primary">${u.role}</span></td><td>${u.branch}</td><td><span class="badge badge-soft-success">Active</span></td></tr>`).join('')}
-              </tbody>
-            </table>
+          <div class="erp-card h-100">
+            <div class="erp-card-header"><h6 class="erp-card-title">System Users (${d.settings.users.length})</h6></div>
+            <div class="table-responsive">
+              <table class="table table-sm erp-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Branch</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                  ${d.settings.users.map((u, idx) => `
+                    <tr>
+                      <td class="fw-semibold">${u.name}</td>
+                      <td class="small">${u.email}</td>
+                      <td><span class="badge badge-soft-primary">${u.role}</span></td>
+                      <td class="small">${u.branch}</td>
+                      <td><span class="badge badge-soft-${u.active ? 'success' : 'danger'}">${u.active ? 'Active' : 'Inactive'}</span></td>
+                      <td class="text-end text-nowrap">
+                        <button class="btn btn-sm btn-light border py-0 px-2" data-login-as="${u.id}" title="Login as this user"><i class="bi bi-box-arrow-in-right"></i></button>
+                        <button class="btn btn-sm btn-light border py-0 px-2" data-toggle-usr="${idx}" title="Toggle Active">${u.active ? 'Disable' : 'Enable'}</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <div class="col-lg-5">
-          <div class="erp-card">
-            <div class="erp-card-header"><h6 class="erp-card-title">Roles &amp; Permissions</h6></div>
-            <table class="table table-sm erp-table">
-              <thead><tr><th>Role</th><th>Permissions</th></tr></thead>
-              <tbody>
-                ${d.settings.roles.map(r => `<tr><td class="fw-semibold">${r.role}</td><td class="small">${r.permissions}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
+      </div>
+
+      <!-- Interactive Role & Module Permission Matrix -->
+      <div class="erp-card">
+        <div class="erp-card-header">
+          <h6 class="erp-card-title"><i class="bi bi-grid-3x3-gap text-warning me-1"></i> Role &amp; Module Permission Matrix</h6>
+          <button class="btn btn-sm btn-erp-primary" id="btnSaveRolePerms"><i class="bi bi-check-lg me-1"></i>Save Permissions</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm erp-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                ${d.settings.roles.map(r => `<th class="text-center">${r.role}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${allMods.map(m => `
+                <tr>
+                  <td class="fw-semibold">${m.label}</td>
+                  ${d.settings.roles.map((r, rIdx) => {
+                    const checked = (r.modules || []).includes(m.id);
+                    const disabled = r.role === 'Admin' ? 'disabled' : '';
+                    return `
+                      <td class="text-center">
+                        <input type="checkbox" class="form-check-input role-perm-chk" data-ridx="${rIdx}" data-mod="${m.id}" ${checked ? 'checked' : ''} ${disabled} />
+                      </td>
+                    `;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
       </div>
     `;
+
+    document.getElementById('addUserForm').addEventListener('submit', e => {
+      e.preventDefault();
+      d.settings.users.push({
+        id: 'USR-' + String(d.settings.users.length + 1).padStart(2, '0'),
+        name: document.getElementById('nuName').value.trim(),
+        email: document.getElementById('nuEmail').value.trim(),
+        password: document.getElementById('nuPass').value || '123',
+        role: document.getElementById('nuRole').value,
+        branch: document.getElementById('nuBranch').value,
+        active: true
+      });
+      window.ERP.App.saveState();
+      window.ERP.UI.toast('New staff user created!', 'success');
+      renderUsersRoles(container);
+    });
+
+    container.querySelectorAll('[data-toggle-usr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.toggleUsr);
+        d.settings.users[idx].active = !d.settings.users[idx].active;
+        window.ERP.App.saveState();
+        renderUsersRoles(container);
+      });
+    });
+
+    container.querySelectorAll('[data-login-as]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const res = window.ERP.Auth.quickLogin(btn.dataset.loginAs);
+        if (res.ok) {
+          window.ERP.UI.toast(`Switched to ${res.user.name} (${res.user.role})`, 'info');
+          setTimeout(() => window.location.href = (window.ERP_BASE_PATH || './') + 'index.php', 300);
+        }
+      });
+    });
+
+    document.getElementById('btnSaveRolePerms').addEventListener('click', () => {
+      d.settings.roles.forEach((r, rIdx) => {
+        if (r.role === 'Admin') return;
+        const mods = [];
+        container.querySelectorAll(`.role-perm-chk[data-ridx="${rIdx}"]`).forEach(chk => {
+          if (chk.checked) mods.push(chk.dataset.mod);
+        });
+        r.modules = mods;
+        r.permissions = `${mods.length} Modules Enabled`;
+      });
+      window.ERP.App.saveState();
+      window.ERP.UI.toast('Role permissions updated!', 'success');
+    });
   }
 
   function renderBackupRestore(container) {
