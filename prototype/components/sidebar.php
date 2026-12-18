@@ -156,7 +156,7 @@ $menuSections = [
             <?php endforeach; ?>
           </div>
         <?php else: ?>
-          <a href="<?php echo $basePath . $item['href']; ?>" class="erp-nav-item <?php echo ($activeRoute === $item['route']) ? 'active' : ''; ?>">
+          <a href="<?php echo $basePath . $item['href']; ?>" data-mod="<?php echo $item['id']; ?>" class="erp-nav-item <?php echo ($activeRoute === $item['route']) ? 'active' : ''; ?>">
             <i class="bi <?php echo $item['icon']; ?> nav-icon"></i>
             <span class="nav-link-text"><?php echo htmlspecialchars($item['label']); ?></span>
           </a>

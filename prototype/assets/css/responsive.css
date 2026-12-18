@@ -42,25 +42,45 @@
 
   /* Android Top App Bar */
   .erp-topbar {
-    background-color: var(--erp-primary);
+    background-color: var(--erp-primary) !important;
     border-bottom: 1px solid rgba(212, 175, 55, 0.25);
     color: #FFFFFF;
-    padding: 0 12px;
+    padding: 0 10px;
     height: 56px;
     box-shadow: 0 2px 8px rgba(20, 36, 58, 0.2);
+    gap: 8px;
+  }
+  .topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    gap: 8px;
+  }
+  .topbar-left > div {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .topbar-right {
+    flex: 0 0 auto;
+    gap: 6px;
   }
   .erp-topbar #sidebarToggleBtn,
   .erp-topbar .btn-light,
   .erp-topbar .btn-outline-secondary {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
     color: #FFFFFF !important;
+    min-height: 36px;
+    min-width: 36px;
   }
   .erp-topbar .topbar-company {
-    color: #FFFFFF;
-    max-width: 165px;
-    font-size: 14px;
+    color: #FFFFFF !important;
+    max-width: 100%;
+    font-size: 13.5px;
     letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .erp-content {

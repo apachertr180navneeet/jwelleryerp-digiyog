@@ -18,8 +18,8 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
   <!-- Custom ERP Styles -->
-  <link href="<?php echo $basePath; ?>assets/css/style.css" rel="stylesheet" />
-  <link href="<?php echo $basePath; ?>assets/css/responsive.css" rel="stylesheet" />
+  <link href="<?php echo $basePath; ?>assets/css/style.css?v=3" rel="stylesheet" />
+  <link href="<?php echo $basePath; ?>assets/css/responsive.css?v=3" rel="stylesheet" />
   <script>
     window.ERP_BASE_PATH = <?php echo json_encode($basePath); ?>;
     window.ERP_PHP_MODE = true;
@@ -62,7 +62,7 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
             <input type="text" id="globalBarcodeInput" class="form-control border-start-0" placeholder="Scan Tag / Search (F2)" autocomplete="off" />
           </div>
 
-          <button type="button" class="btn btn-sm btn-outline-secondary" id="btnShortcutsModal" title="Keyboard Shortcuts (?)">
+          <button type="button" class="btn btn-sm btn-outline-secondary d-none d-md-inline-flex" id="btnShortcutsModal" title="Keyboard Shortcuts (?)">
             <i class="bi bi-keyboard"></i>
           </button>
 
@@ -85,18 +85,21 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
           <div class="dropdown">
             <button class="btn btn-sm btn-light border d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="bi bi-person-circle text-primary fs-6"></i>
-              <span class="d-none d-sm-inline fw-semibold" style="font-size: 12px;">Rajesh Verma</span>
+              <span class="d-none d-sm-inline fw-semibold" id="topbarUserName" style="font-size: 12px;">Rajesh Verma</span>
+              <span class="badge badge-soft-warning d-none d-lg-inline" id="topbarUserRole" style="font-size: 10px;">Admin</span>
               <i class="bi bi-chevron-down" style="font-size: 10px;"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow-sm small">
               <li class="px-3 py-2 border-bottom">
-                <div class="fw-bold">Rajesh Verma</div>
-                <div class="text-muted" style="font-size: 11px;">Managing Director • Admin</div>
+                <div class="fw-bold" id="ddUserName">Rajesh Verma</div>
+                <div class="text-muted" id="ddUserMeta" style="font-size: 11px;">Admin • All Branches</div>
               </li>
               <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/company.php"><i class="bi bi-building me-2"></i>Company Profile</a></li>
               <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/rates.php"><i class="bi bi-currency-rupee me-2"></i>Metal Rate Settings</a></li>
+              <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/users.php"><i class="bi bi-shield-lock me-2"></i>Users &amp; Permissions</a></li>
               <li><a class="dropdown-item" href="<?php echo $basePath; ?>pages/settings/backup.php"><i class="bi bi-database me-2"></i>Backup &amp; Reset Demo Data</a></li>
               <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-primary fw-semibold" href="#" id="btnSwitchUser"><i class="bi bi-arrow-left-right me-2"></i>Switch User / Logout</a></li>
               <li><a class="dropdown-item text-danger" href="#" id="btnResetDemoData"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset Demo Data</a></li>
             </ul>
           </div>

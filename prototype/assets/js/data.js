@@ -343,14 +343,16 @@ window.ERP = window.ERP || {};
         },
         invoiceTemplate: 'A4 Classic',
         users: [
-          { id: 'USR-01', name: 'Rajesh Verma', email: 'rajesh@shreeganeshjewellers.in', role: 'Admin', branch: 'All Branches', active: true },
-          { id: 'USR-02', name: 'Sneha Kulkarni', email: 'sneha@shreeganeshjewellers.in', role: 'Showroom Manager', branch: 'Bandra West Boutique', active: true },
-          { id: 'USR-03', name: 'Amit Joshi', email: 'amit@shreeganeshjewellers.in', role: 'Billing Cashier', branch: 'Zaveri Bazar Main Showroom', active: true }
+          { id: 'USR-01', name: 'Rajesh Verma', email: 'rajesh@shreeganeshjewellers.in', password: '123', role: 'Admin', branch: 'All Branches', active: true },
+          { id: 'USR-02', name: 'Sneha Kulkarni', email: 'sneha@shreeganeshjewellers.in', password: '123', role: 'Showroom Manager', branch: 'Bandra West Boutique', active: true },
+          { id: 'USR-03', name: 'Amit Joshi', email: 'amit@shreeganeshjewellers.in', password: '123', role: 'Billing Cashier', branch: 'Zaveri Bazar Main Showroom', active: true },
+          { id: 'USR-04', name: 'Ramesh Soni', email: 'ramesh@shreeganeshjewellers.in', password: '123', role: 'Karigar Supervisor', branch: 'Zaveri Bazar Main Showroom', active: true }
         ],
         roles: [
-          { role: 'Admin', permissions: 'Full Access (Masters, Billing, Accounting, Reports, Settings)' },
-          { role: 'Showroom Manager', permissions: 'Sales, Tagging, Karigar, Stock, Reports' },
-          { role: 'Billing Cashier', permissions: 'Retail Sales, Receipts, Tag Lookup' }
+          { role: 'Admin', permissions: 'Full Access (All 13 Modules & Settings)', modules: ['dashboard', 'accounts', 'items', 'tagging', 'sales', 'purchase', 'karigar', 'receipts', 'vouchers', 'inventory', 'accounting', 'reports', 'settings'] },
+          { role: 'Showroom Manager', permissions: 'Operations, Sales, Purchase, Karigar, Stock & Reports', modules: ['dashboard', 'accounts', 'items', 'tagging', 'sales', 'purchase', 'karigar', 'receipts', 'vouchers', 'inventory', 'reports'] },
+          { role: 'Billing Cashier', permissions: 'Dashboard, Retail Sales, Tag Lookup, Receipts & Customers', modules: ['dashboard', 'accounts', 'tagging', 'sales', 'receipts'] },
+          { role: 'Karigar Supervisor', permissions: 'Dashboard, Karigar Job Work, Tagging & Inventory', modules: ['dashboard', 'tagging', 'karigar', 'inventory'] }
         ]
       }
     };
@@ -360,7 +362,23 @@ window.ERP = window.ERP || {};
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        const def = buildDefaultData();
+        // Ensure new RBAC fields exist for existing localStorage snapshots
+        if (parsed.settings && parsed.settings.roles) {
+          parsed.settings.roles.forEach(r => {
+            if (!r.modules) {
+              const dRole = def.settings.roles.find(dr => dr.role === r.role);
+              r.modules = dRole ? dRole.modules : ['dashboard'];
+            }
+          });
+        }
+        if (parsed.settings && parsed.settings.users) {
+          parsed.settings.users.forEach(u => {
+            if (!u.password) u.password = '123';
+          });
+        }
+        return parsed;
       }
     } catch (e) {
       console.warn('Failed to parse stored ERP data, loading defaults.', e);
