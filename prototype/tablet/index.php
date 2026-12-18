@@ -41,9 +41,9 @@ window.ERP.TabletPages.home = function (el) {
           <div class="t-card-hdr"><span>In-Stock Gold &amp; Silver</span><a href="stock.php" class="small text-decoration-none">All Tags</a></div>
           <div class="p-3 small">
             ${d.tags.filter(t => t.status === 'In Stock').slice(0, 5).map(t => `
-              <div class="d-flex justify-content-between py-2 border-bottom">
-                <div><div class="fw-semibold">${t.id} • ${t.itemName}</div><div class="text-muted">${t.purity} • ${t.netWeight}g</div></div>
-                <div class="fw-bold">${C.formatINR(t.mrp, 0)}</div>
+              <div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+                <div style="min-width:0;"><div class="fw-semibold text-truncate">${t.id} • ${t.itemName}</div><div class="text-muted">${t.purity} • ${t.netWeight}g</div></div>
+                <div class="fw-bold flex-shrink-0">${C.formatINR(t.mrp, 0)}</div>
               </div>
             `).join('')}
           </div>

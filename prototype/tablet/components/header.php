@@ -14,6 +14,7 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
   <style>
     :root {
       --t-navy: #14243A;
+      --t-navy-light: #1D3352;
       --t-gold: #D4AF37;
       --t-ivory: #F8F5ED;
       --t-charcoal: #263447;
@@ -37,9 +38,11 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     }
     .tablet-shell {
       display: flex;
+      flex-direction: column;
       height: 100vh;
       width: 100%;
       background: var(--t-ivory);
+      position: relative;
       overflow: hidden;
     }
     @media (min-width: 1080px) {
@@ -47,82 +50,69 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
         max-width: 1024px;
         max-height: 740px;
         height: 92vh;
-        border-radius: 24px;
+        border-radius: 26px;
         border: 10px solid #1E293B;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       }
     }
-    /* Tablet Icon-Rail Sidebar */
-    .t-rail {
-      width: 84px;
+    /* Tablet App Status & Top Bar (Mobile-inspired) */
+    .t-statusbar {
       background: var(--t-navy);
-      color: #CBD5E1;
+      color: rgba(255,255,255,0.88);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 20px 2px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      padding: 12px 7px;
-      gap: 6px;
       flex-shrink: 0;
-      overflow-y: auto;
-      border-right: 1px solid rgba(212, 175, 55, 0.25);
-    }
-    .t-brand {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--t-gold); color: var(--t-navy);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 21px; margin-bottom: 6px; flex-shrink: 0;
-    }
-    .t-rail-item {
-      width: 100%;
-      padding: 9px 4px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: #CBD5E1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      gap: 4px;
-      transition: background-color 0.15s, color 0.15s;
-    }
-    .t-rail-item i { font-size: 20px; }
-    .t-rail-item:hover { background: rgba(212, 175, 55, 0.16); color: #fff; }
-    .t-rail-item.active { background: var(--t-gold); color: var(--t-navy); font-weight: 700; }
-
-    /* Tablet Main Area */
-    .t-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      overflow: hidden;
     }
     .t-topbar {
-      height: 60px;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--t-border);
-      padding: 0 18px;
+      background: var(--t-navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-shrink: 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
     }
+    .t-brand {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--t-gold); color: var(--t-navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .t-rates-strip {
+      background: var(--t-navy-light);
+      color: #FFFFFF;
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .t-rates-strip::-webkit-scrollbar { display: none; }
     .t-rate-pill {
-      background: #FBF4DC;
+      background: rgba(212, 175, 55, 0.18);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #7D600B;
-      border-radius: 8px;
-      padding: 4px 11px;
-      font-size: 12.5px;
+      color: #FDE68A;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
+    /* Main Scrollable Content */
     .t-content {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 18px;
+      padding: 16px 20px 88px;
+      -webkit-overflow-scrolling: touch;
     }
     .t-content .small { font-size: 13px !important; }
     .t-content .table { font-size: 13.5px; }
@@ -130,21 +120,21 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     .t-content .table td { padding: 9px 10px; }
     .t-content .form-control-sm,
     .t-content .form-select-sm {
-      min-height: 38px;
-      font-size: 13.5px;
-      border-radius: 8px;
+      min-height: 40px;
+      font-size: 14px;
+      border-radius: 10px;
     }
     .t-card {
       background: #FFFFFF;
       border: 1px solid var(--t-border);
-      border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(20, 36, 58, 0.05);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(20, 36, 58, 0.06);
     }
     .t-card-hdr {
       padding: 12px 16px;
       border-bottom: 1px solid var(--t-border);
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -153,51 +143,96 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
       background: #FFFFFF;
       border: 1px solid var(--t-border);
       border-left: 4px solid var(--t-gold);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(20, 36, 58, 0.05);
     }
     .t-kpi.green { border-left-color: var(--t-green); }
     .t-kpi.navy { border-left-color: var(--t-navy); }
     .t-kpi.red { border-left-color: var(--t-red); }
-    .btn-gold { background: var(--t-gold); color: var(--t-navy); font-weight: 700; font-size: 13.5px; border: none; border-radius: 9px; min-height: 38px; }
+    .btn-gold { background: var(--t-gold); color: var(--t-navy); font-weight: 700; font-size: 14px; border: none; border-radius: 10px; min-height: 40px; }
     .btn-gold:hover { background: #BE9B2B; color: var(--t-navy); }
+
+    /* Tablet Bottom Navigation Bar (Mobile Material-3 Style) */
+    .t-bottom-nav {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 68px;
+      background: var(--t-navy);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 16px;
+      z-index: 20;
+    }
+    .t-nav-btn {
+      text-decoration: none;
+      color: #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      gap: 3px;
+      flex: 1;
+    }
+    .t-nav-pill {
+      width: 54px; height: 28px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      transition: background-color 0.15s;
+    }
+    .t-nav-btn.active { color: #FFFFFF; }
+    .t-nav-btn.active .t-nav-pill { background: var(--t-gold); color: var(--t-navy); }
+    .t-nav-btn:hover { color: #FFFFFF; }
+
+    /* Tablet Floating Action Button */
+    .t-fab {
+      position: absolute;
+      right: 20px; bottom: 82px;
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: var(--t-gold); color: var(--t-navy);
+      text-decoration: none; font-size: 24px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(20, 36, 58, 0.35);
+      z-index: 21;
+    }
     .t-toast {
-      position: fixed; bottom: 18px; right: 18px;
+      position: absolute; bottom: 82px; right: 20px;
       background: var(--t-navy); color: #fff;
       padding: 10px 16px; border-radius: 10px;
       border-left: 4px solid var(--t-gold);
-      font-size: 13px; z-index: 1080; display: none;
+      font-size: 13px; z-index: 40; display: none;
     }
   </style>
 </head>
 <body>
   <div class="tablet-shell">
-    <!-- Tablet Icon-Rail Sidebar -->
-    <aside class="t-rail" aria-label="Tablet Navigation">
-      <div class="t-brand"><i class="bi bi-gem"></i></div>
-      <a href="index.php" class="t-rail-item <?php echo $tActiveTab === 'home' ? 'active' : ''; ?>"><i class="bi bi-speedometer2"></i><span>Home</span></a>
-      <a href="pos.php" class="t-rail-item <?php echo $tActiveTab === 'pos' ? 'active' : ''; ?>"><i class="bi bi-calculator"></i><span>POS</span></a>
-      <a href="sales.php" class="t-rail-item <?php echo $tActiveTab === 'sales' ? 'active' : ''; ?>"><i class="bi bi-receipt"></i><span>Sales</span></a>
-      <a href="stock.php" class="t-rail-item <?php echo $tActiveTab === 'stock' ? 'active' : ''; ?>"><i class="bi bi-upc-scan"></i><span>Tags</span></a>
-      <a href="new-tag.php" class="t-rail-item <?php echo $tActiveTab === 'new-tag' ? 'active' : ''; ?>"><i class="bi bi-plus-square"></i><span>New Tag</span></a>
-      <a href="karigar.php" class="t-rail-item <?php echo $tActiveTab === 'karigar' ? 'active' : ''; ?>"><i class="bi bi-hammer"></i><span>Karigar</span></a>
-      <a href="accounts.php" class="t-rail-item <?php echo $tActiveTab === 'accounts' ? 'active' : ''; ?>"><i class="bi bi-people"></i><span>Parties</span></a>
-      <a href="purchase.php" class="t-rail-item <?php echo $tActiveTab === 'purchase' ? 'active' : ''; ?>"><i class="bi bi-bag-plus"></i><span>Purchase</span></a>
-      <a href="receipts.php" class="t-rail-item <?php echo $tActiveTab === 'receipts' ? 'active' : ''; ?>"><i class="bi bi-cash-coin"></i><span>Receipts</span></a>
-      <a href="reports.php" class="t-rail-item <?php echo $tActiveTab === 'reports' ? 'active' : ''; ?>"><i class="bi bi-bar-chart"></i><span>Reports</span></a>
-    </aside>
+    <!-- Tablet Status Bar -->
+    <div class="t-statusbar">
+      <span>18:16</span>
+      <span><i class="bi bi-wifi me-1"></i><i class="bi bi-reception-4 me-1"></i><i class="bi bi-battery-full"></i></span>
+    </div>
 
-    <!-- Main Workspace -->
-    <div class="t-main">
-      <header class="t-topbar">
-        <div class="d-flex align-items-center gap-3 min-width-0">
-          <div class="fw-bold text-truncate" id="tCompanyName" style="color:var(--t-navy);font-size:15px;">Shree Ganesh Jewellers Pvt. Ltd.</div>
-          <div class="d-none d-md-flex gap-2" id="tRatesBox"></div>
+    <!-- Tablet Top App Bar -->
+    <header class="t-topbar">
+      <div class="d-flex align-items-center gap-2" style="flex:1;min-width:0;">
+        <div class="t-brand"><i class="bi bi-gem"></i></div>
+        <div style="min-width:0;">
+          <div class="fw-bold lh-1" style="font-size:15px;">SwarnaERP Tablet</div>
+          <div class="text-truncate" id="tCompanyName" style="font-size:11.5px;color:#E5C86B;">Shree Ganesh Jewellers Pvt. Ltd.</div>
         </div>
-        <div class="d-flex align-items-center gap-2">
-          <span class="badge bg-light text-dark border" id="tUserBadge" style="font-size:11.5px;">Admin</span>
-          <a href="../index.php" class="btn btn-sm btn-outline-secondary" title="Desktop ERP"><i class="bi bi-laptop me-1"></i>Desktop</a>
-          <a href="../mobile/index.php" class="btn btn-sm btn-outline-secondary" title="Mobile App"><i class="bi bi-phone me-1"></i>Mobile</a>
-          <button type="button" id="tLogoutBtn" class="btn btn-sm btn-outline-danger" title="Switch User"><i class="bi bi-box-arrow-right"></i></button>
-        </div>
-      </header>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <span class="badge d-none d-sm-inline-block" id="tUserBadge" style="background:rgba(212,175,55,0.18);color:#FDE68A;border:1px solid rgba(212,175,55,0.4);font-size:11.5px;">Admin</span>
+        <a href="../index.php" class="btn btn-sm text-white text-nowrap" style="background:rgba(255,255,255,0.12);font-size:12px;"><i class="bi bi-laptop me-1"></i>Desktop</a>
+        <a href="../mobile/index.php" class="btn btn-sm text-white text-nowrap" style="background:rgba(255,255,255,0.12);font-size:12px;"><i class="bi bi-phone me-1"></i>Mobile</a>
+        <button type="button" id="tLogoutBtn" class="btn btn-sm text-white" style="background:rgba(184,50,58,0.65);font-size:12px;" title="Switch User"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </header>
+
+    <!-- Live Metal Rates Strip -->
+    <div class="t-rates-strip" id="tRatesBox"></div>

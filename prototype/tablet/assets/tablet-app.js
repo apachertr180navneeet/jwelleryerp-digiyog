@@ -20,7 +20,8 @@ window.ERP.TabletPages = window.ERP.TabletPages || {};
     box.innerHTML = `
       <span class="t-rate-pill">24K: ₹${Number(r.gold24k).toLocaleString('en-IN')}/g</span>
       <span class="t-rate-pill">22K: ₹${Number(r.gold22k).toLocaleString('en-IN')}/g</span>
-      <span class="t-rate-pill">Ag 999: ₹${Number(r.silver999).toFixed(2)}/g</span>
+      <span class="t-rate-pill">18K: ₹${Number(r.gold18k).toLocaleString('en-IN')}/g</span>
+      <span class="t-rate-pill">Silver 999: ₹${Number(r.silver999).toFixed(2)}/g</span>
     `;
   }
 
