@@ -13,16 +13,16 @@ if (!isset($basePath)) $basePath = './';
 
   <!-- Mobile Bottom Quick Navigation (visible on <= 767px) -->
   <nav class="erp-mobile-bottom-nav d-none" aria-label="Mobile Quick Navigation">
-    <a href="<?php echo $basePath; ?>pages/dashboard.php" class="<?php echo ($activeRoute === 'dashboard') ? 'active' : ''; ?>">
+    <a href="<?php echo $basePath; ?>pages/dashboard.php" data-mod="dashboard" class="<?php echo ($activeRoute === 'dashboard') ? 'active' : ''; ?>">
       <span class="nav-pill-icon"><i class="bi bi-speedometer2"></i></span><span>Home</span>
     </a>
-    <a href="<?php echo $basePath; ?>pages/sales/list.php" class="<?php echo (strpos($activeRoute, 'sales/') === 0) ? 'active' : ''; ?>">
+    <a href="<?php echo $basePath; ?>pages/sales/list.php" data-mod="sales" class="<?php echo (strpos($activeRoute, 'sales/') === 0) ? 'active' : ''; ?>">
       <span class="nav-pill-icon"><i class="bi bi-receipt"></i></span><span>Sales</span>
     </a>
-    <a href="<?php echo $basePath; ?>pages/tagging/list.php" class="<?php echo (strpos($activeRoute, 'tagging/') === 0) ? 'active' : ''; ?>">
+    <a href="<?php echo $basePath; ?>pages/tagging/list.php" data-mod="tagging" class="<?php echo (strpos($activeRoute, 'tagging/') === 0) ? 'active' : ''; ?>">
       <span class="nav-pill-icon"><i class="bi bi-upc-scan"></i></span><span>Tags</span>
     </a>
-    <a href="<?php echo $basePath; ?>pages/karigar/list.php" class="<?php echo (strpos($activeRoute, 'karigar/') === 0) ? 'active' : ''; ?>">
+    <a href="<?php echo $basePath; ?>pages/karigar/list.php" data-mod="karigar" class="<?php echo (strpos($activeRoute, 'karigar/') === 0) ? 'active' : ''; ?>">
       <span class="nav-pill-icon"><i class="bi bi-hammer"></i></span><span>Karigar</span>
     </a>
     <button type="button" id="mobileMenuTrigger">
@@ -140,6 +140,7 @@ if (!isset($basePath)) $basePath = './';
 
   <!-- ERP Core -->
   <script src="<?php echo $basePath; ?>assets/js/data.js"></script>
+  <script src="<?php echo $basePath; ?>assets/js/auth.js"></script>
   <script src="<?php echo $basePath; ?>assets/js/calculations.js"></script>
   <script src="<?php echo $basePath; ?>assets/js/navigation.js"></script>
 
