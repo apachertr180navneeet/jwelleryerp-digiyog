@@ -139,27 +139,27 @@ if (!isset($basePath)) $basePath = './';
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- ERP Core -->
-  <script src="<?php echo $basePath; ?>assets/js/data.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/auth.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/calculations.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/navigation.js"></script>
+  <script src="<?php echo $basePath; ?>assets/js/data.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/auth.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/calculations.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/navigation.js?v=5"></script>
 
   <!-- ERP Modules -->
-  <script src="<?php echo $basePath; ?>assets/js/modules/dashboard.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/accounts.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/items.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/tagging.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/sales.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/purchase.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/karigar.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/receipts.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/vouchers.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/inventory.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/accounting.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/reports.js"></script>
-  <script src="<?php echo $basePath; ?>assets/js/modules/settings.js"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/dashboard.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/accounts.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/items.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/tagging.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/sales.js?v=6"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/purchase.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/karigar.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/receipts.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/vouchers.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/inventory.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/accounting.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/reports.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/modules/settings.js?v=5"></script>
 
   <!-- App Bootstrap -->
-  <script src="<?php echo $basePath; ?>assets/js/app.js"></script>
+  <script src="<?php echo $basePath; ?>assets/js/app.js?v=5"></script>
 </body>
 </html>

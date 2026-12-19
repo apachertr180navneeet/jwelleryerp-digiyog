@@ -20,6 +20,7 @@ window.ERP = window.ERP || {};
           icon: 'bi-people',
           children: [
             { label: 'Account List', route: 'accounts/list' },
+            { label: 'Account Group Master', route: 'accounts/groups' },
             { label: 'Account Ledger', route: 'accounts/ledger' },
             { label: 'Opening Balances', route: 'accounts/opening' }
           ]

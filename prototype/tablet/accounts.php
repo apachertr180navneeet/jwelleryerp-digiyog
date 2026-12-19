@@ -14,7 +14,7 @@ window.ERP.TabletPages.accounts = function (el) {
         <form class="t-card p-3 row g-2" id="tAddCustForm">
           <h6 class="fw-bold border-bottom pb-2">Add New Party / Customer</h6>
           <div class="col-12"><label class="form-label small fw-bold">Name</label><input type="text" id="tcName" class="form-control form-control-sm" required /></div>
-          <div class="col-6"><label class="form-label small fw-bold">Group</label><select id="tcGroup" class="form-select form-select-sm"><option>Customer</option><option>Supplier</option><option>Karigar</option><option>Wholesaler</option></select></div>
+          <div class="col-6"><label class="form-label small fw-bold">Group</label><select id="tcGroup" class="form-select form-select-sm">${(d.accountGroups || []).filter(g => g.active).map(g => `<option value="${g.name}">${g.name}</option>`).join('')}</select></div>
           <div class="col-6"><label class="form-label small fw-bold">Mobile</label><input type="text" id="tcMob" class="form-control form-control-sm" /></div>
           <div class="col-12 mt-3"><button type="submit" class="btn btn-gold w-100 py-2">Save Party</button></div>
         </form>

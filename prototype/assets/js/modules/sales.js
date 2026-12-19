@@ -97,129 +97,183 @@ window.ERP.Modules = window.ERP.Modules || {};
     let payments = existing && existing.payments ? JSON.parse(JSON.stringify(existing.payments)) : [{ mode: 'Cash', amount: 0 }];
 
     container.innerHTML = `
-      <div class="page-header">
+      <div class="page-header mb-2">
         <div>
-          <h1 class="page-title"><i class="bi bi-receipt text-primary"></i> ${existing ? 'Edit Draft Invoice: ' + existing.id : 'New Retail Sales Invoice'}</h1>
-          <p class="page-subtitle">Scan barcode/tag or add manual jewellery items with automatic GST &amp; making calculations</p>
+          <h1 class="page-title"><i class="bi bi-calculator text-primary"></i> ${existing ? 'Edit Draft POS: ' + existing.id : 'Retail Jewellery POS Billing'}</h1>
+          <p class="page-subtitle">Scan barcode or tap in-stock tags to add to cart &bull; Automatic weight, making &amp; 3% GST</p>
         </div>
-        <button class="btn btn-sm btn-light border" onclick="ERP.Nav.navigate('sales/list')">Back to Sales List</button>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="badge badge-soft-warning">22K: ₹${Number(d.rates.gold22k).toLocaleString('en-IN')}/g</span>
+          <span class="badge badge-soft-secondary">Ag 999: ₹${Number(d.rates.silver999).toFixed(2)}/g</span>
+          <button class="btn btn-sm btn-light border" onclick="ERP.Nav.navigate('sales/list')"><i class="bi bi-list-ul me-1"></i>Sales List</button>
+        </div>
       </div>
 
       <form id="salesInvoiceForm">
-        <!-- Header -->
-        <div class="erp-card mb-3">
-          <div class="erp-card-body">
-            <div class="row g-2">
-              <div class="col-md-2">
-                <label class="form-label">Invoice Number</label>
-                <input type="text" class="form-control form-control-sm fw-bold" id="siNo" value="${defaultInvNo}" required />
-              </div>
-              <div class="col-md-2">
-                <label class="form-label">Invoice Date</label>
-                <input type="date" class="form-control form-control-sm" id="siDate" value="${existing ? existing.date : window.ERP.Store.getTodayISO()}" required />
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Customer Account <span class="req-star">*</span></label>
-                <select class="form-select form-select-sm" id="siCustomer" required>
-                  ${customers.map(c => `<option value="${c.id}" ${existing && existing.customerId === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
-                </select>
-              </div>
-              <div class="col-md-2">
-                <label class="form-label">Mobile Number</label>
-                <input type="text" class="form-control form-control-sm" id="siMobile" />
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Customer GSTIN</label>
-                <input type="text" class="form-control form-control-sm text-uppercase" id="siGstin" />
-              </div>
-              <div class="col-md-12">
-                <label class="form-label">Billing Address</label>
-                <input type="text" class="form-control form-control-sm" id="siAddress" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Barcode Scanner & Manual Add Bar -->
-        <div class="erp-card mb-3">
-          <div class="erp-card-header flex-wrap gap-2">
-            <div class="d-flex gap-2 align-items-center flex-wrap">
-              <div class="input-group input-group-sm" style="width:270px;">
-                <span class="input-group-text bg-primary text-white"><i class="bi bi-upc-scan"></i></span>
-                <input type="text" id="siTagScan" class="form-control" placeholder="Scan Tag / Barcode (e.g. TAG-1001)" list="inStockTagsList" />
-                <datalist id="inStockTagsList">
-                  ${inStockTags.map(t => `<option value="${t.id}">${t.itemName} (${t.netWeight}g)</option>`).join('')}
-                </datalist>
-                <button type="button" class="btn btn-erp-secondary" id="btnScanAddTag">Add Tag</button>
-              </div>
-              <button type="button" class="btn btn-sm btn-outline-primary" id="btnAddManualLine"><i class="bi bi-plus-lg me-1"></i>Add Manual Item</button>
-            </div>
-            <span class="small text-muted">GST: ${d.settings.gst.jewelleryGstPercent}% (CGST 1.5% + SGST 1.5%)</span>
-          </div>
-          ${inStockTags.length ? `
-          <div class="px-3 py-2 border-bottom bg-light d-flex align-items-center gap-1 flex-wrap small">
-            <span class="text-muted fw-semibold me-1">Quick Add Tag:</span>
-            ${inStockTags.slice(0, 6).map(t => `<button type="button" class="btn btn-sm btn-light border py-0 px-2 quick-tag-chip" data-tag-chip="${t.id}" title="${t.itemName} (${t.netWeight}g)"><i class="bi bi-plus-circle text-warning me-1"></i>${t.id}</button>`).join('')}
-          </div>` : ''}
-
-          <div class="table-responsive">
-            <table class="table table-sm erp-table align-middle">
-              <thead>
-                <tr>
-                  <th style="min-width:170px;">Tag / Item Name</th>
-                  <th>Purity</th>
-                  <th style="width:60px;">Pcs</th>
-                  <th style="width:85px;">Gross (g)</th>
-                  <th style="width:80px;">Stone (g)</th>
-                  <th style="width:80px;">Net (g)</th>
-                  <th style="width:85px;">Rate/g</th>
-                  <th style="width:90px;">Labour</th>
-                  <th style="width:80px;">Stone ₹</th>
-                  <th style="width:75px;">Disc ₹</th>
-                  <th class="text-end" style="width:105px;">Line Total</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="siLinesBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Totals & Multi-Payment -->
-        <div class="row g-3">
-          <div class="col-lg-6">
-            <div class="erp-card h-100">
-              <div class="erp-card-header">
-                <h6 class="erp-card-title"><i class="bi bi-wallet2 text-primary"></i> Payment Modes</h6>
-                <button type="button" class="btn btn-sm btn-outline-primary py-0" id="btnAddPayRow">+ Split Payment</button>
-              </div>
-              <div class="erp-card-body" id="siPaymentsArea"></div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="erp-card h-100">
-              <div class="erp-card-header"><h6 class="erp-card-title"><i class="bi bi-calculator text-success"></i> Invoice Summary</h6></div>
-              <div class="erp-card-body small">
-                <div class="d-flex justify-content-between mb-1"><span>Metal + Labour + Stone Taxable:</span><strong id="sumTaxable" class="tabular-nums">₹0.00</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Total Discount:</span><strong id="sumDiscount" class="tabular-nums text-danger">₹0.00</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Total GST (3%):</span><strong id="sumGst" class="tabular-nums">₹0.00</strong></div>
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <span>Advance Adjusted (₹):</span>
-                  <input type="number" step="1" id="siAdvanceAdj" class="form-control form-control-sm text-end w-25" value="${existing ? existing.advanceAdjusted || 0 : 0}" />
+        <div class="row g-3 align-items-start">
+          <!-- LEFT PANE: Scanner, Quick Tag Shelf & Cart Table -->
+          <div class="col-xl-8">
+            <!-- Barcode Scanner & Manual Entry Bar -->
+            <div class="erp-card mb-3">
+              <div class="erp-card-body py-2">
+                <div class="row g-2 align-items-center">
+                  <div class="col-md-7">
+                    <div class="input-group">
+                      <span class="input-group-text" style="background:var(--erp-primary);color:var(--erp-gold);border-color:var(--erp-primary);"><i class="bi bi-upc-scan"></i></span>
+                      <input type="text" id="siTagScan" class="form-control form-control-sm fw-semibold" placeholder="Scan Tag / Barcode / HUID (e.g. TAG-1001) & press Enter..." list="inStockTagsList" autocomplete="off" />
+                      <datalist id="inStockTagsList">
+                        ${inStockTags.map(t => `<option value="${t.id}">${t.itemName} (${t.netWeight}g)</option>`).join('')}
+                      </datalist>
+                      <button type="button" class="btn btn-sm btn-erp-primary px-3" id="btnScanAddTag"><i class="bi bi-plus-lg me-1"></i>Add</button>
+                    </div>
+                  </div>
+                  <div class="col-md-5 d-flex gap-2 justify-content-md-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary flex-fill flex-md-grow-0" id="btnAddManualLine"><i class="bi bi-pencil-square me-1"></i>Manual Item</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="btnClearPosCart" title="Clear Cart"><i class="bi bi-trash"></i></button>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Touch-Friendly In-Stock Tag Shelf -->
+              ${inStockTags.length ? `
+              <div class="px-3 py-2 border-top" style="background:#F8F5ED;">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span>Round Off (₹):</span>
-                  <input type="number" step="0.01" id="siRoundOff" class="form-control form-control-sm text-end w-25" value="${existing ? existing.roundOff || 0 : 0}" />
+                  <span class="small fw-bold text-uppercase" style="font-size:11px;letter-spacing:0.4px;"><i class="bi bi-grid-3x3-gap text-warning me-1"></i>Quick Tap In-Stock Tags (${inStockTags.length})</span>
+                  <input type="text" id="posShelfFilter" class="form-control form-control-sm" style="width:180px;height:26px;font-size:11.5px;" placeholder="Filter tags..." />
                 </div>
-                <div class="d-flex justify-content-between border-top pt-2 fs-5 fw-bold text-primary">
-                  <span>Grand Total:</span>
-                  <span id="sumGrandTotal" class="tabular-nums">₹0.00</span>
+                <div class="row g-2" id="posTagShelf" style="max-height:175px;overflow-y:auto;">
+                  ${inStockTags.map(t => `
+                    <div class="col-6 col-md-4 col-lg-3 pos-shelf-col" data-q="${(t.id + ' ' + t.itemName + ' ' + t.purity).toLowerCase()}">
+                      <button type="button" class="btn btn-light border w-100 text-start p-2 quick-tag-chip" data-tag-chip="${t.id}" style="border-radius:8px;background:#fff;">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <span class="fw-bold text-primary" style="font-size:11.5px;">${t.id}</span>
+                          <span class="badge badge-soft-warning" style="font-size:9.5px;">${t.purity.split(' ')[0]}</span>
+                        </div>
+                        <div class="text-truncate fw-semibold mt-1" style="font-size:11.5px;">${t.itemName}</div>
+                        <div class="d-flex justify-content-between text-muted mt-1" style="font-size:10.5px;">
+                          <span>${Number(t.netWeight).toFixed(2)}g</span>
+                          <strong class="text-dark">${C.formatINR(t.mrp, 0)}</strong>
+                        </div>
+                      </button>
+                    </div>
+                  `).join('')}
                 </div>
+              </div>` : ''}
+            </div>
+
+            <!-- POS Cart Table -->
+            <div class="erp-card">
+              <div class="erp-card-header">
+                <h6 class="erp-card-title"><i class="bi bi-cart3 text-warning"></i> Billing Cart <span class="badge badge-soft-primary ms-1" id="posCartCount">0 Items</span></h6>
+                <span class="small text-muted">GST: ${d.settings.gst.jewelleryGstPercent}% (CGST 1.5% + SGST 1.5%)</span>
               </div>
-              <div class="erp-card-header border-top border-bottom-0 justify-content-end gap-2">
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSaveDraft">Save as Draft</button>
-                <button type="submit" class="btn btn-sm btn-erp-primary"><i class="bi bi-check-lg me-1"></i>Post Invoice</button>
+              <div class="table-responsive">
+                <table class="table table-sm erp-table align-middle">
+                  <thead>
+                    <tr>
+                      <th style="min-width:165px;">Tag / Item Name</th>
+                      <th>Purity</th>
+                      <th style="width:55px;">Pcs</th>
+                      <th style="width:80px;">Gross</th>
+                      <th style="width:75px;">Stone</th>
+                      <th style="width:75px;">Net (g)</th>
+                      <th style="width:82px;">Rate/g</th>
+                      <th style="width:82px;">Labour</th>
+                      <th style="width:75px;">Stone ₹</th>
+                      <th style="width:70px;">Disc ₹</th>
+                      <th class="text-end" style="width:100px;">Total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="siLinesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT PANE: Sticky POS Checkout Terminal -->
+          <div class="col-xl-4">
+            <div class="erp-card mb-3" style="position:sticky;top:66px;">
+              <div class="erp-card-header" style="background:var(--erp-primary);color:#fff;border-bottom:2px solid var(--erp-gold);">
+                <h6 class="erp-card-title text-white mb-0"><i class="bi bi-receipt-cutoff text-warning"></i> Checkout Terminal</h6>
+                <span class="badge" style="background:rgba(212,175,55,0.2);color:#FDE68A;">${defaultInvNo}</span>
+              </div>
+
+              <div class="erp-card-body">
+                <!-- Invoice Meta & Customer -->
+                <div class="row g-2 mb-3 pb-2 border-bottom">
+                  <div class="col-6">
+                    <label class="form-label">Invoice No</label>
+                    <input type="text" class="form-control form-control-sm fw-bold" id="siNo" value="${defaultInvNo}" required />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-control form-control-sm" id="siDate" value="${existing ? existing.date : window.ERP.Store.getTodayISO()}" required />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Customer <span class="req-star">*</span></label>
+                    <div class="input-group input-group-sm">
+                      <select class="form-select form-select-sm" id="siCustomer" required>
+                        ${customers.map(c => `<option value="${c.id}" ${existing && existing.customerId === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                      </select>
+                      <button type="button" class="btn btn-outline-secondary" title="Add New Customer" onclick="ERP.Nav.navigate('accounts/new')"><i class="bi bi-person-plus"></i></button>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">Mobile</label>
+                    <input type="text" class="form-control form-control-sm" id="siMobile" />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">GSTIN</label>
+                    <input type="text" class="form-control form-control-sm text-uppercase" id="siGstin" />
+                  </div>
+                  <div class="col-12">
+                    <input type="text" class="form-control form-control-sm" id="siAddress" placeholder="Billing Address" />
+                  </div>
+                </div>
+
+                <!-- Grand Total Display Banner -->
+                <div class="p-3 rounded-3 mb-3 text-white" style="background:var(--erp-primary);border-left:4px solid var(--erp-gold);">
+                  <div class="d-flex justify-content-between small opacity-75">
+                    <span>Taxable: <strong id="sumTaxable" class="tabular-nums">₹0.00</strong></span>
+                    <span>GST (3%): <strong id="sumGst" class="tabular-nums">₹0.00</strong></span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-baseline mt-2">
+                    <span class="small fw-semibold text-uppercase" style="color:#E5C86B;">Grand Total</span>
+                    <span id="sumGrandTotal" class="fs-3 fw-bold tabular-nums" style="color:var(--erp-gold);">₹0.00</span>
+                  </div>
+                  <div class="small text-end opacity-75" style="font-size:11px;">Discount: <span id="sumDiscount">₹0.00</span></div>
+                </div>
+
+                <!-- Adjustments -->
+                <div class="row g-2 mb-3 small">
+                  <div class="col-6">
+                    <label class="form-label">Advance Adj. (₹)</label>
+                    <input type="number" step="1" id="siAdvanceAdj" class="form-control form-control-sm text-end" value="${existing ? existing.advanceAdjusted || 0 : 0}" />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">Round Off (₹)</label>
+                    <input type="number" step="0.01" id="siRoundOff" class="form-control form-control-sm text-end" value="${existing ? existing.roundOff || 0 : 0}" />
+                  </div>
+                </div>
+
+                <!-- Quick Payment Modes -->
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label mb-0">Payment Mode</label>
+                    <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none small" id="btnAddPayRow">+ Split Payment</button>
+                  </div>
+                  <div class="btn-group btn-group-sm w-100 mb-2" role="group">
+                    ${['Cash', 'UPI', 'Card', 'Bank'].map(m => `<button type="button" class="btn btn-outline-secondary pos-quick-pay" data-pmode="${m}">${m}</button>`).join('')}
+                  </div>
+                  <div id="siPaymentsArea"></div>
+                </div>
+
+                <!-- Checkout Actions -->
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-erp-primary py-2 fw-bold"><i class="bi bi-check-circle me-1"></i>Post &amp; Print Invoice</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSaveDraft"><i class="bi bi-file-earmark me-1"></i>Save as Draft</button>
+                </div>
               </div>
             </div>
           </div>
@@ -273,6 +327,8 @@ window.ERP.Modules = window.ERP.Modules || {};
     }
 
     function renderLines() {
+      const badge = document.getElementById('posCartCount');
+      if (badge) badge.textContent = `${lines.length} Item(s)`;
       const tbody = document.getElementById('siLinesBody');
       if (!lines.length) {
         tbody.innerHTML = `<tr><td colspan="12" class="text-center text-muted py-3">Scan a Tag/Barcode above or click "Add Manual Item" to begin billing.</td></tr>`;
@@ -433,6 +489,24 @@ window.ERP.Modules = window.ERP.Modules || {};
     document.getElementById('btnScanAddTag').addEventListener('click', () => addTagToLines(document.getElementById('siTagScan').value));
     container.querySelectorAll('[data-tag-chip]').forEach(btn => {
       btn.addEventListener('click', () => addTagToLines(btn.getAttribute('data-tag-chip')));
+    });
+    document.getElementById('posShelfFilter')?.addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      container.querySelectorAll('.pos-shelf-col').forEach(col => {
+        col.style.display = col.dataset.q.includes(q) ? '' : 'none';
+      });
+    });
+    document.getElementById('btnClearPosCart')?.addEventListener('click', () => {
+      lines = [];
+      renderLines();
+    });
+    container.querySelectorAll('.pos-quick-pay').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.pmode;
+        const grand = recalcTotals();
+        payments = [{ mode, amount: grand }];
+        renderPayments();
+      });
     });
     document.getElementById('siTagScan').addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); addTagToLines(e.target.value); }

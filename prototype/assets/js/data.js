@@ -64,6 +64,16 @@ window.ERP = window.ERP || {};
         platinum950: 3200.00,
         updatedAt: today + ' 10:15 AM'
       },
+      accountGroups: [
+        { id: 'AG-01', name: 'Customer', code: 'CUST', nature: 'Assets', defaultDrCr: 'Dr', system: true, active: true },
+        { id: 'AG-02', name: 'Supplier', code: 'SUPP', nature: 'Liabilities', defaultDrCr: 'Cr', system: true, active: true },
+        { id: 'AG-03', name: 'Wholesaler', code: 'WHOL', nature: 'Liabilities', defaultDrCr: 'Cr', system: true, active: true },
+        { id: 'AG-04', name: 'Karigar', code: 'KAR', nature: 'Liabilities', defaultDrCr: 'Cr', system: true, active: true },
+        { id: 'AG-05', name: 'Bank', code: 'BNK', nature: 'Assets', defaultDrCr: 'Dr', system: true, active: true },
+        { id: 'AG-06', name: 'Cash', code: 'CSH', nature: 'Assets', defaultDrCr: 'Dr', system: true, active: true },
+        { id: 'AG-07', name: 'Expense', code: 'EXP', nature: 'Expenses', defaultDrCr: 'Dr', system: true, active: true },
+        { id: 'AG-08', name: 'Income', code: 'INC', nature: 'Income', defaultDrCr: 'Cr', system: true, active: true }
+      ],
       accounts: [
         { id: 'ACC-101', name: 'Ananya Sharma', code: 'CUST-001', group: 'Customer', mobile: '9820112233', altMobile: '', email: 'ananya.sharma@gmail.com', address: '402, Sea Breeze Apt, Worli', city: 'Mumbai', state: 'Maharashtra', pincode: '400018', gstin: '', pan: 'ABCPS1234K', bankDetails: '', openingBalance: 45000, balanceType: 'Dr', remarks: 'Regular bridal customer' },
         { id: 'ACC-102', name: 'Vikramaditya Mehta', code: 'CUST-002', group: 'Customer', mobile: '9819445566', altMobile: '022-26401122', email: 'v.mehta@mehtacorp.in', address: '18, Pali Hill, Bandra West', city: 'Mumbai', state: 'Maharashtra', pincode: '400050', gstin: '27AADPM9981Q1Z2', pan: 'AADPM9981Q', bankDetails: '', openingBalance: 125000, balanceType: 'Dr', remarks: 'VIP Corporate buyer' },
@@ -377,6 +387,9 @@ window.ERP = window.ERP || {};
           parsed.settings.users.forEach(u => {
             if (!u.password) u.password = '123';
           });
+        }
+        if (!parsed.accountGroups || !parsed.accountGroups.length) {
+          parsed.accountGroups = def.accountGroups;
         }
         return parsed;
       }

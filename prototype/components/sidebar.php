@@ -16,6 +16,7 @@ $menuSections = [
         'id' => 'accounts', 'label' => 'Accounts & Parties', 'icon' => 'bi-people',
         'children' => [
           ['label' => 'Account List', 'route' => 'accounts/list', 'href' => 'pages/accounts/list.php'],
+          ['label' => 'Account Group Master', 'route' => 'accounts/groups', 'href' => 'pages/accounts/groups.php'],
           ['label' => 'Account Ledger', 'route' => 'accounts/ledger', 'href' => 'pages/accounts/ledger.php'],
           ['label' => 'Opening Balances', 'route' => 'accounts/opening', 'href' => 'pages/accounts/opening.php']
         ]
