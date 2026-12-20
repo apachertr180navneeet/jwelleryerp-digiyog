@@ -92,12 +92,8 @@ $basePath = './';
       <!-- Left Brand & Quick Role Login -->
       <div class="col-md-5 login-brand-panel">
         <div>
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="erp-brand-icon"><i class="bi bi-gem"></i></div>
-            <div>
-              <div class="fw-bold fs-5 lh-1">SwarnaERP</div>
-              <div style="font-size:10px; color:#D4AF37; letter-spacing:0.8px;">JEWELLERY ACCOUNTING &amp; INVENTORY</div>
-            </div>
+          <div class="mb-3 d-inline-block" style="background:#F8F5ED;border-radius:12px;padding:8px 16px;">
+            <img src="assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:44px;width:auto;object-fit:contain;" />
           </div>
           <p class="small text-light opacity-75 mb-4">
             Unified multi-user login for Web Desktop, Android Mobile/Tablet, and Apple iPhone/iPad apps.

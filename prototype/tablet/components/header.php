@@ -221,11 +221,10 @@ if (!isset($tPageTitle)) $tPageTitle = 'SwarnaERP Tablet';
     <!-- Tablet Top App Bar -->
     <header class="t-topbar">
       <div class="d-flex align-items-center gap-2" style="flex:1;min-width:0;">
-        <div class="t-brand"><i class="bi bi-gem"></i></div>
-        <div style="min-width:0;">
-          <div class="fw-bold lh-1" style="font-size:15px;">SwarnaERP Tablet</div>
-          <div class="text-truncate" id="tCompanyName" style="font-size:11.5px;color:#E5C86B;">Shree Ganesh Jewellers Pvt. Ltd.</div>
+        <div style="background:#F8F5ED;border-radius:8px;padding:3px 10px;display:inline-flex;align-items:center;flex-shrink:0;">
+          <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:26px;width:auto;object-fit:contain;" />
         </div>
+        <div class="text-truncate d-none d-md-block" id="tCompanyName" style="font-size:12px;color:#E5C86B;">Shreem Jewellery</div>
       </div>
       <div class="d-flex align-items-center gap-2 flex-shrink-0">
         <span class="badge d-none d-sm-inline-block" id="tUserBadge" style="background:rgba(212,175,55,0.18);color:#FDE68A;border:1px solid rgba(212,175,55,0.4);font-size:11.5px;">Admin</span>

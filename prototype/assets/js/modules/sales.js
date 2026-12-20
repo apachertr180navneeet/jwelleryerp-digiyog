@@ -637,6 +637,7 @@ window.ERP.Modules = window.ERP.Modules || {};
       <div class="print-sheet-a4">
         <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
           <div>
+            <img src="${(window.ERP_BASE_PATH || './')}assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:36px;width:auto;margin-bottom:4px;" />
             <h5 class="fw-bold mb-0 text-primary">${d.company.name}</h5>
             <div class="small">${d.company.address}, ${d.company.city} - ${d.company.pincode}</div>
             <div class="small">GSTIN: <strong>${d.company.gstin}</strong> | BIS: ${d.company.bisLicense}</div>

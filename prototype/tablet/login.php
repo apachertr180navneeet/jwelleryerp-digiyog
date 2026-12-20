@@ -50,13 +50,10 @@ $basePath = '../';
   <div class="tablet-shell">
     <div class="t-left">
       <div>
-        <div class="d-flex align-items-center gap-3 mb-3">
-          <div class="t-logo"><i class="bi bi-gem"></i></div>
-          <div>
-            <div class="fw-bold fs-4 lh-1">SwarnaERP</div>
-            <div style="font-size:11px;color:#E5C86B;letter-spacing:0.6px;">ANDROID TABLET POS</div>
-          </div>
+        <div class="d-inline-block mb-3" style="background:#F8F5ED;border-radius:12px;padding:8px 16px;">
+          <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:44px;width:auto;object-fit:contain;" />
         </div>
+        <div class="fw-semibold small mb-1" style="color:#E5C86B;letter-spacing:0.5px;">ANDROID TABLET POS</div>
         <p class="small opacity-75">Showroom counter tablet billing, tag lookup, and karigar tracking.</p>
       </div>
       <div>

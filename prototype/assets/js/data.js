@@ -37,7 +37,7 @@ window.ERP = window.ERP || {};
         lastUpdated: new Date().toISOString()
       },
       company: {
-        name: 'Shree Ganesh Jewellers Pvt. Ltd.',
+        name: 'Shreem Jewellery Pvt. Ltd.',
         tagline: 'BIS Hallmarked 916 & Diamond Jewellery',
         gstin: '27AABCS1429B1Z5',
         pan: 'AABCS1429B',

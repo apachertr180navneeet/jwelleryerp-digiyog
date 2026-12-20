@@ -196,11 +196,10 @@ if (!isset($iosPageTitle)) $iosPageTitle = 'SwarnaERP iOS';
     </div>
     <header class="ios-navbar">
       <div class="d-flex align-items-center gap-2" style="flex:1;min-width:0;">
-        <span class="rounded-2 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;background:var(--ios-gold);color:var(--ios-navy);"><i class="bi bi-gem"></i></span>
-        <div style="min-width:0;">
-          <div class="fw-bold lh-1" style="font-size:15px;">SwarnaERP iOS</div>
-          <div class="text-truncate" id="iosCompanySub" style="font-size:11px;color:#E5C86B;">Shree Ganesh Jewellers</div>
+        <div style="background:#F8F5ED;border-radius:8px;padding:3px 9px;display:inline-flex;align-items:center;flex-shrink:0;">
+          <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:24px;width:auto;object-fit:contain;" />
         </div>
+        <div class="text-truncate" id="iosCompanySub" style="font-size:11px;color:#E5C86B;display:none;">Shreem Jewellery</div>
       </div>
       <div class="d-flex align-items-center gap-1 flex-shrink-0">
         <button type="button" id="iosDeviceToggle" class="btn btn-sm py-1 px-2 text-white" style="background:rgba(255,255,255,0.14);font-size:11px;" title="Toggle iPhone / iPad"><i class="bi bi-tablet me-1"></i>iPad</button>

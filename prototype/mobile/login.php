@@ -49,8 +49,9 @@ $basePath = '../';
 <body>
   <div class="android-shell">
     <div class="m-hero">
-      <div class="m-logo"><i class="bi bi-gem"></i></div>
-      <h5 class="fw-bold mb-1">SwarnaERP Mobile</h5>
+      <div class="d-inline-block mb-2" style="background:#F8F5ED;border-radius:12px;padding:8px 16px;">
+        <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:40px;width:auto;object-fit:contain;" />
+      </div>
       <div class="small" style="color:#E5C86B;">Android Showroom &amp; POS App</div>
     </div>
 

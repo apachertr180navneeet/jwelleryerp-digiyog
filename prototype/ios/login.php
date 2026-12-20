@@ -60,8 +60,9 @@ $basePath = '../';
       <div class="d-flex justify-content-end mb-1">
         <button type="button" id="iosDevBtn" class="btn btn-sm py-0 px-2 text-white" style="background:rgba(255,255,255,0.14);font-size:11px;"><i class="bi bi-tablet me-1"></i>iPad</button>
       </div>
-      <div class="ios-logo"><i class="bi bi-gem"></i></div>
-      <h5 class="fw-bold mb-1">SwarnaERP iOS</h5>
+      <div class="d-inline-block mb-2" style="background:#F8F5ED;border-radius:12px;padding:8px 16px;">
+        <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:40px;width:auto;object-fit:contain;" />
+      </div>
       <div class="small" style="color:#E5C86B;">iPhone &amp; iPadOS Jewellery App</div>
     </div>
 

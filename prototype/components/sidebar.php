@@ -128,13 +128,9 @@ $menuSections = [
 ?>
 <!-- Left Sidebar Navigation -->
 <aside id="erpSidebar" class="erp-sidebar" aria-label="Main Navigation">
-  <div class="erp-sidebar-brand">
-    <div class="erp-brand-icon">
-      <i class="bi bi-gem"></i>
-    </div>
-    <div class="erp-brand-text">
-      <div class="erp-brand-title">SwarnaERP</div>
-      <div class="erp-brand-sub">Jewellery Accounting</div>
+  <div class="erp-sidebar-brand justify-content-center">
+    <div style="background:#F8F5ED;border-radius:8px;padding:4px 10px;display:flex;align-items:center;justify-content:center;max-width:100%;">
+      <img src="<?php echo $basePath; ?>assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:30px;width:auto;object-fit:contain;" />
     </div>
   </div>
 
