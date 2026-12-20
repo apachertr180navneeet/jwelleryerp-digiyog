@@ -41,7 +41,7 @@ if (!isset($activeRoute)) $activeRoute = 'dashboard';
             <i class="bi bi-list fs-6"></i>
           </button>
           <div>
-            <div class="topbar-company" id="topbarCompanyName">Shree Ganesh Jewellers Pvt. Ltd.</div>
+            <div class="topbar-company" id="topbarCompanyName">Shreem Jewellers</div>
           </div>
           <select id="topbarFYSelect" class="form-select form-select-sm w-auto d-none d-md-inline-block" title="Financial Year">
             <option value="2026-27" selected>FY 2026-27</option>

@@ -61,7 +61,7 @@ $basePath = '../';
         <form id="mLoginForm">
           <div class="mb-3">
             <label class="form-label small fw-bold">Staff Email</label>
-            <input type="email" id="mEmail" class="form-control" placeholder="rajesh@shreeganeshjewellers.in" required />
+            <input type="email" id="mEmail" class="form-control" placeholder="rajesh@shreemjewellers.in" required />
           </div>
           <div class="mb-3">
             <label class="form-label small fw-bold">Password</label>

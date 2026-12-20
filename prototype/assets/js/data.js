@@ -37,13 +37,13 @@ window.ERP = window.ERP || {};
         lastUpdated: new Date().toISOString()
       },
       company: {
-        name: 'Shreem Jewellery Pvt. Ltd.',
+        name: 'Shreem Jewellers',
         tagline: 'BIS Hallmarked 916 & Diamond Jewellery',
         gstin: '27AABCS1429B1Z5',
         pan: 'AABCS1429B',
         bisLicense: 'HM/C-74102589',
         phone: '+91 98204 55120',
-        email: 'accounts@shreeganeshjewellers.in',
+        email: 'accounts@shreemjewellers.in',
         address: '142, Zaveri Bazar, Kalbadevi Road',
         city: 'Mumbai',
         state: 'Maharashtra',
@@ -353,10 +353,10 @@ window.ERP = window.ERP || {};
         },
         invoiceTemplate: 'A4 Classic',
         users: [
-          { id: 'USR-01', name: 'Rajesh Verma', email: 'rajesh@shreeganeshjewellers.in', password: '123', role: 'Admin', branch: 'All Branches', active: true },
-          { id: 'USR-02', name: 'Sneha Kulkarni', email: 'sneha@shreeganeshjewellers.in', password: '123', role: 'Showroom Manager', branch: 'Bandra West Boutique', active: true },
-          { id: 'USR-03', name: 'Amit Joshi', email: 'amit@shreeganeshjewellers.in', password: '123', role: 'Billing Cashier', branch: 'Zaveri Bazar Main Showroom', active: true },
-          { id: 'USR-04', name: 'Ramesh Soni', email: 'ramesh@shreeganeshjewellers.in', password: '123', role: 'Karigar Supervisor', branch: 'Zaveri Bazar Main Showroom', active: true }
+          { id: 'USR-01', name: 'Rajesh Verma', email: 'rajesh@shreemjewellers.in', password: '123', role: 'Admin', branch: 'All Branches', active: true },
+          { id: 'USR-02', name: 'Sneha Kulkarni', email: 'sneha@shreemjewellers.in', password: '123', role: 'Showroom Manager', branch: 'Bandra West Boutique', active: true },
+          { id: 'USR-03', name: 'Amit Joshi', email: 'amit@shreemjewellers.in', password: '123', role: 'Billing Cashier', branch: 'Zaveri Bazar Main Showroom', active: true },
+          { id: 'USR-04', name: 'Ramesh Soni', email: 'ramesh@shreemjewellers.in', password: '123', role: 'Karigar Supervisor', branch: 'Zaveri Bazar Main Showroom', active: true }
         ],
         roles: [
           { role: 'Admin', permissions: 'Full Access (All 13 Modules & Settings)', modules: ['dashboard', 'accounts', 'items', 'tagging', 'sales', 'purchase', 'karigar', 'receipts', 'vouchers', 'inventory', 'accounting', 'reports', 'settings'] },
@@ -383,9 +383,15 @@ window.ERP = window.ERP || {};
             }
           });
         }
+        if (parsed.company && (!parsed.company.name || parsed.company.name.includes('Shree Ganesh') || parsed.company.name === 'Shreem Jewellery Pvt. Ltd.')) {
+          parsed.company.name = 'Shreem Jewellers';
+        }
         if (parsed.settings && parsed.settings.users) {
           parsed.settings.users.forEach(u => {
             if (!u.password) u.password = '123';
+            if (u.email && u.email.includes('shreeganeshjewellers.in')) {
+              u.email = u.email.replace('shreeganeshjewellers.in', 'shreemjewellers.in');
+            }
           });
         }
         if (!parsed.accountGroups || !parsed.accountGroups.length) {

@@ -199,7 +199,7 @@ if (!isset($iosPageTitle)) $iosPageTitle = 'SwarnaERP iOS';
         <div style="background:#F8F5ED;border-radius:8px;padding:3px 9px;display:inline-flex;align-items:center;flex-shrink:0;">
           <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:24px;width:auto;object-fit:contain;" />
         </div>
-        <div class="text-truncate" id="iosCompanySub" style="font-size:11px;color:#E5C86B;display:none;">Shreem Jewellery</div>
+        <div class="text-truncate" id="iosCompanySub" style="font-size:11px;color:#E5C86B;display:none;">Shreem Jewellers</div>
       </div>
       <div class="d-flex align-items-center gap-1 flex-shrink-0">
         <button type="button" id="iosDeviceToggle" class="btn btn-sm py-1 px-2 text-white" style="background:rgba(255,255,255,0.14);font-size:11px;" title="Toggle iPhone / iPad"><i class="bi bi-tablet me-1"></i>iPad</button>

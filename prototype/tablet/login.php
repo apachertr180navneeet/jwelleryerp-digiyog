@@ -70,7 +70,7 @@ $basePath = '../';
         <form id="tLoginForm">
           <div class="mb-3">
             <label class="form-label small fw-bold">Staff Email</label>
-            <input type="email" id="tEmail" class="form-control" placeholder="rajesh@shreeganeshjewellers.in" required autofocus />
+            <input type="email" id="tEmail" class="form-control" placeholder="rajesh@shreemjewellers.in" required autofocus />
           </div>
           <div class="mb-3">
             <label class="form-label small fw-bold">Password</label>

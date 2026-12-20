@@ -192,7 +192,7 @@ if (!isset($mPageTitle)) $mPageTitle = 'SwarnaERP Mobile';
         <div style="background:#F8F5ED;border-radius:8px;padding:3px 8px;display:inline-flex;align-items:center;flex-shrink:0;">
           <img src="../assets/images/shreem-logo.png" alt="Shreem Jewellery" style="height:24px;width:auto;object-fit:contain;" />
         </div>
-        <div class="text-truncate" id="mCompanySub" style="font-size:11px;color:#E5C86B;display:none;">Shreem Jewellery</div>
+        <div class="text-truncate" id="mCompanySub" style="font-size:11px;color:#E5C86B;display:none;">Shreem Jewellers</div>
       </div>
       <div class="d-flex align-items-center gap-1">
         <button type="button" id="mBtnOsToggle" class="btn btn-sm py-1 px-2 text-white" style="background:rgba(255,255,255,0.14);font-size:11px;" title="Switch iOS / Android UI"><i class="bi bi-apple"></i></button>

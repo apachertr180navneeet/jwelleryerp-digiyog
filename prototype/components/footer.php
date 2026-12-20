@@ -98,9 +98,14 @@ if (!isset($basePath)) $basePath = './';
               <input type="number" step="0.01" class="form-control form-control-sm" id="qrPlatinum" required />
             </div>
           </div>
-          <div class="modal-footer py-2">
-            <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-sm btn-erp-primary">Update Rates</button>
+          <div class="modal-footer py-2 justify-content-between">
+            <button type="button" class="btn btn-sm btn-outline-primary" id="btnSyncLiveRatesModal" title="Fetch live XAU/XAG rates from API">
+              <i class="bi bi-cloud-download me-1"></i>Sync Live API
+            </button>
+            <div class="d-flex gap-1">
+              <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-sm btn-erp-primary">Save</button>
+            </div>
           </div>
         </form>
       </div>
@@ -139,8 +144,9 @@ if (!isset($basePath)) $basePath = './';
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- ERP Core -->
-  <script src="<?php echo $basePath; ?>assets/js/data.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/data.js?v=6"></script>
   <script src="<?php echo $basePath; ?>assets/js/auth.js?v=5"></script>
+  <script src="<?php echo $basePath; ?>assets/js/live-rates.js?v=1"></script>
   <script src="<?php echo $basePath; ?>assets/js/calculations.js?v=5"></script>
   <script src="<?php echo $basePath; ?>assets/js/navigation.js?v=5"></script>
 

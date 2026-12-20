@@ -210,6 +210,20 @@ window.ERP.Modules = window.ERP.Modules || {};
       bootstrap.Modal.getOrCreateInstance(document.getElementById('quickRatesModal')).show();
     });
 
+    document.getElementById('btnSyncLiveRatesModal')?.addEventListener('click', async () => {
+      const btn = document.getElementById('btnSyncLiveRatesModal');
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Syncing...'; }
+      const res = await window.ERP.LiveRates?.fetchAndApply({ force: true, silent: false });
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-cloud-download me-1"></i>Sync Live API'; }
+      if (res && res.ok) {
+        const r = window.ERP.Data.rates;
+        document.getElementById('qr24k').value = r.gold24k;
+        document.getElementById('qr22k').value = r.gold22k;
+        document.getElementById('qr18k').value = r.gold18k;
+        document.getElementById('qrSilver').value = r.silver999;
+      }
+    });
+
     document.getElementById('quickRatesForm')?.addEventListener('submit', e => {
       e.preventDefault();
       const r = window.ERP.Data.rates;

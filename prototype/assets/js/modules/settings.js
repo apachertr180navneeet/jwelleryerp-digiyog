@@ -74,14 +74,20 @@ window.ERP.Modules = window.ERP.Modules || {};
     const d = window.ERP.Data;
     const r = d.rates;
     const s = d.settings;
+    const apiCfg = s.liveRateApi || { autoSync: true, premiumPercent: 0, apiKey: '' };
+
     container.innerHTML = `
       <div class="page-header">
-        <div><h1 class="page-title"><i class="bi bi-sliders text-primary"></i> Rates, GST, Barcode &amp; Voucher Series</h1></div>
+        <div><h1 class="page-title"><i class="bi bi-sliders text-primary"></i> Rates, Live Gold API, GST &amp; Series</h1></div>
+        <button class="btn btn-sm btn-erp-primary" id="btnSettingsSyncLive"><i class="bi bi-cloud-download me-1"></i>Sync Live Gold &amp; Silver Now</button>
       </div>
       <div class="row g-3">
         <div class="col-lg-6">
           <form class="erp-card mb-3" id="ratesGstForm">
-            <div class="erp-card-header"><h6 class="erp-card-title">Metal Rates &amp; GST Settings</h6></div>
+            <div class="erp-card-header">
+              <h6 class="erp-card-title">Metal Rates &amp; GST Settings</h6>
+              <span class="badge badge-soft-secondary">${r.source ? 'Source: ' + r.source : 'Manual'} • ${r.updatedAt || ''}</span>
+            </div>
             <div class="erp-card-body row g-2">
               <div class="col-4"><label class="form-label">Gold 24K (₹/g)</label><input type="number" step="0.01" class="form-control form-control-sm" id="sr24" value="${r.gold24k}" /></div>
               <div class="col-4"><label class="form-label">Gold 22K (₹/g)</label><input type="number" step="0.01" class="form-control form-control-sm" id="sr22" value="${r.gold22k}" /></div>
@@ -93,6 +99,21 @@ window.ERP.Modules = window.ERP.Modules || {};
                   <option value="A4 Classic" ${s.invoiceTemplate === 'A4 Classic' ? 'selected' : ''}>A4 Classic</option>
                   <option value="Thermal 80mm" ${s.invoiceTemplate === 'Thermal 80mm' ? 'selected' : ''}>Thermal 80mm</option>
                 </select>
+              </div>
+              <div class="col-12 mt-2 pt-2 border-top"><div class="fw-bold small text-muted">Live Gold Rate API Configuration</div></div>
+              <div class="col-4">
+                <label class="form-label">MCX / Duty Adj. (%)</label>
+                <input type="number" step="0.1" class="form-control form-control-sm" id="srApiPrem" value="${apiCfg.premiumPercent || 0}" />
+              </div>
+              <div class="col-5">
+                <label class="form-label">GoldAPI Key (Optional)</label>
+                <input type="text" class="form-control form-control-sm" id="srApiKey" value="${apiCfg.apiKey || ''}" placeholder="Leave blank for free feed" />
+              </div>
+              <div class="col-3 d-flex align-items-end pb-1">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="srApiAuto" ${apiCfg.autoSync !== false ? 'checked' : ''} />
+                  <label class="form-check-label small" for="srApiAuto">Auto-Sync</label>
+                </div>
               </div>
             </div>
             <div class="erp-card-header border-top border-bottom-0 justify-content-end">
@@ -113,6 +134,17 @@ window.ERP.Modules = window.ERP.Modules || {};
         </div>
       </div>
     `;
+
+    document.getElementById('btnSettingsSyncLive').addEventListener('click', async () => {
+      const btn = document.getElementById('btnSettingsSyncLive');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Fetching Live Rates...';
+      const res = await window.ERP.LiveRates?.fetchAndApply({ force: true, silent: false });
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-cloud-download me-1"></i>Sync Live Gold &amp; Silver Now';
+      if (res && res.ok) renderRatesGstSeries(container);
+    });
+
     document.getElementById('ratesGstForm').addEventListener('submit', e => {
       e.preventDefault();
       r.gold24k = Number(document.getElementById('sr24').value);
@@ -121,8 +153,13 @@ window.ERP.Modules = window.ERP.Modules || {};
       r.silver999 = Number(document.getElementById('srAg').value);
       s.gst.jewelleryGstPercent = Number(document.getElementById('srGst').value);
       s.invoiceTemplate = document.getElementById('srTpl').value;
+      s.liveRateApi = {
+        premiumPercent: Number(document.getElementById('srApiPrem').value) || 0,
+        apiKey: document.getElementById('srApiKey').value.trim(),
+        autoSync: document.getElementById('srApiAuto').checked
+      };
       window.ERP.App.saveState();
-      window.ERP.UI.toast('Rates & GST settings saved!', 'success');
+      window.ERP.UI.toast('Rates, Live API & GST settings saved!', 'success');
     });
   }
 

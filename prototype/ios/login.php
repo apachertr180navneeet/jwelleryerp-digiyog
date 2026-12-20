@@ -72,7 +72,7 @@ $basePath = '../';
         <form id="iLoginForm">
           <div class="mb-3">
             <label class="form-label small fw-bold">Apple / Staff Email</label>
-            <input type="email" id="iEmail" class="form-control" placeholder="rajesh@shreeganeshjewellers.in" required />
+            <input type="email" id="iEmail" class="form-control" placeholder="rajesh@shreemjewellers.in" required />
           </div>
           <div class="mb-3">
             <label class="form-label small fw-bold">Password</label>

@@ -132,7 +132,7 @@ $basePath = './';
             <label class="form-label">Staff Email</label>
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
-              <input type="email" id="loginEmail" class="form-control" placeholder="e.g. rajesh@shreeganeshjewellers.in" required autofocus />
+              <input type="email" id="loginEmail" class="form-control" placeholder="e.g. rajesh@shreemjewellers.in" required autofocus />
             </div>
           </div>
 
@@ -151,7 +151,7 @@ $basePath = './';
 
         <div class="mt-4 pt-3 border-top small text-muted d-flex justify-content-between">
           <span><i class="bi bi-shield-check text-success me-1"></i>RBAC Enabled</span>
-          <span>Shree Ganesh Jewellers Pvt. Ltd.</span>
+          <span>Shreem Jewellers</span>
         </div>
       </div>
     </div>

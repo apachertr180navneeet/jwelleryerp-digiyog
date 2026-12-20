@@ -24,6 +24,7 @@ if (!isset($iosShowFab)) $iosShowFab = true;
 
   <script src="../assets/js/data.js"></script>
   <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/live-rates.js?v=1"></script>
   <script src="../assets/js/calculations.js"></script>
   <script src="assets/ios-app.js"></script>
 </body>
