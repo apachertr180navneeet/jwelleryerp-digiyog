@@ -88,6 +88,7 @@ window.ERP.IosPages = window.ERP.IosPages || {};
     }
     document.getElementById('iosCompanySub').textContent = window.ERP.Data.company.name;
     renderRates();
+    window.addEventListener('erp:ratesUpdated', renderRates);
 
     document.getElementById('iosDeviceToggle')?.addEventListener('click', () => {
       const cur = localStorage.getItem('swarna_ios_device') === 'ipad' ? 'iphone' : 'ipad';

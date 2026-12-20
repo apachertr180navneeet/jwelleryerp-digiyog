@@ -22,10 +22,10 @@ if (!isset($mShowFab)) $mShowFab = true;
     <div class="ios-home-indicator"></div>
   </div>
 
-  <script src="../assets/js/data.js"></script>
-  <script src="../assets/js/auth.js"></script>
-  <script src="../assets/js/live-rates.js?v=1"></script>
-  <script src="../assets/js/calculations.js"></script>
-  <script src="assets/mobile-app.js"></script>
+  <script src="../assets/js/data.js?v=6"></script>
+  <script src="../assets/js/auth.js?v=6"></script>
+  <script src="../assets/js/live-rates.js?v=6"></script>
+  <script src="../assets/js/calculations.js?v=6"></script>
+  <script src="assets/mobile-app.js?v=6"></script>
 </body>
 </html>

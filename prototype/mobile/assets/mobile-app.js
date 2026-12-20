@@ -89,6 +89,7 @@ window.ERP = window.ERP || {};
     }
     document.getElementById('mCompanySub').textContent = window.ERP.Data.company.name;
     renderRates();
+    window.addEventListener('erp:ratesUpdated', renderRates);
 
     document.getElementById('mBtnOsToggle')?.addEventListener('click', () => {
       const cur = localStorage.getItem('swarna_ui_os') || 'ios';

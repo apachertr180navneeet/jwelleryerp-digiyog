@@ -56,6 +56,7 @@ window.ERP = window.ERP || {};
       if (window.ERP.TabletUI?.renderRates) window.ERP.TabletUI.renderRates();
       if (window.ERP.MobileUI?.renderRates) window.ERP.MobileUI.renderRates();
       if (window.ERP.IosUI?.renderRates) window.ERP.IosUI.renderRates();
+      window.dispatchEvent(new CustomEvent('erp:ratesUpdated', { detail: d.rates }));
 
       if (!silent) {
         const msg = `Live Rates Synced (${json.source}): 24K ₹${json.rates.gold24k}/g • 22K ₹${json.rates.gold22k}/g`;
@@ -78,8 +79,8 @@ window.ERP = window.ERP || {};
     const cfg = (d.settings && d.settings.liveRateApi) || { autoSync: true };
     if (cfg.autoSync !== false) {
       const last = Number(localStorage.getItem(LAST_SYNC_KEY) || 0);
-      // Auto-sync silently if > 5 minutes since last sync
-      if (Date.now() - last > 5 * 60 * 1000) {
+      // Auto-sync silently if > 5 minutes since last sync or never synced from live API
+      if (!d.rates?.source || (Date.now() - last > 5 * 60 * 1000)) {
         fetchAndApply({ force: false, silent: true });
       }
     }
